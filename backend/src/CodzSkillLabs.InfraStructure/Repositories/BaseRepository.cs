@@ -70,7 +70,15 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             return await context.Set<T>().ToListAsync();
         }
 
-
+        public async Task DeleteByIdAsync(Guid id)
+        {
+            var entity = await context.Set<T>().FindAsync(id);
+            if(entity is not null)
+            {
+                await Task.Run(() => context.Set<T>().Remove(entity));
+            }
+            return;
+        }
 
         #endregion
     }

@@ -23,6 +23,9 @@ namespace CodzSkillLabs.InfraStructure.Data
         public DbSet<Cohort> Cohorts { get; set; }
         public DbSet<Course> Courses { get; set; }
         public DbSet<ErrorLog> ErrorLogs { get; set; }
+        public DbSet<Permission> Permissions { get; set; }
+        public DbSet<RolePermission> RolePermissions { get; set; }
+        public DbSet<UserPermission> UserPermissions { get; set; }
 
     }
 }

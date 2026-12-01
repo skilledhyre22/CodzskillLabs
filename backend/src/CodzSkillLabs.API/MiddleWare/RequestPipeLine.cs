@@ -17,7 +17,9 @@ namespace CodzSkillLabs.API.MiddleWare
 
             app.UseCors(options =>
             {
-                options.SetIsOriginAllowed(_ => true).AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin();
+                options.SetIsOriginAllowed(_ => true).AllowAnyHeader().
+                AllowAnyMethod().
+                AllowAnyOrigin();
             });
 
             app.UseHttpsRedirection();
@@ -29,8 +31,6 @@ namespace CodzSkillLabs.API.MiddleWare
             app.UseAuthentication();
 
             app.UseAuthorization();
-
-            
 
             app.MapControllers();
 

@@ -5,8 +5,11 @@ using AutoMapper;
 using CodzSkillLabs.Application.DTOs.Auth;
 using CodzSkillLabs.Application.DTOs.Cohort;
 using CodzSkillLabs.Application.DTOs.Course;
+using CodzSkillLabs.Application.DTOs.Permission;
 using CodzSkillLabs.Application.DTOs.Role;
+using CodzSkillLabs.Application.DTOs.RolePermission;
 using CodzSkillLabs.Application.DTOs.Trainer;
+using CodzSkillLabs.Application.DTOs.UserPermission;
 using CodzSkillLabs.Application.Services;
 using CodzSkillLabs.Domain.Entitites;
 
@@ -58,6 +61,36 @@ namespace CodzSkillLabs.Application.Mappings
             CreateMap<CourseRequest, Course>().ReverseMap();
             CreateMap<CourseResponse, Course>().ReverseMap();
             CreateMap<CourseUpdateRequest, Course>().ReverseMap();
+        }
+    }
+
+    public class PermissionProfile : Profile
+    {
+        public PermissionProfile()
+        {
+            CreateMap<PermissionRequest, Permission>().ReverseMap();
+            CreateMap<PermissionResponse, Permission>().ReverseMap();
+            CreateMap<PermissionUpdateRequest, Permission>().ReverseMap();
+        }
+    }
+
+    public class RolePermissionProfile : Profile
+    {
+        public RolePermissionProfile()
+        {
+            CreateMap<RolePermissionRequest, RolePermission>().ReverseMap();
+            CreateMap<RolePermissionResponse, RolePermission>().ReverseMap();
+            CreateMap<RolePermissionUpdateRequest, RolePermission>().ReverseMap();
+        }
+    }
+
+    public class UserPermissionProfile : Profile
+    {
+        public UserPermissionProfile()
+        {
+            CreateMap<UserPermissionRequest, UserPermission>().ReverseMap();
+            CreateMap<UserPermissionResponse, UserPermission>().ReverseMap();
+            CreateMap<UserPermissionUpdateRequest, UserPermission>().ReverseMap();
         }
     }
 }

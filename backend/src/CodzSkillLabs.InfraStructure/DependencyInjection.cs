@@ -36,6 +36,7 @@ namespace CodzSkillLabs.InfraStructure
             services.AddScoped<IErrorLogRepository, ErrorLogRepository>();
             services.AddScoped<ICandidateRepository, CandidateRepository>();
             services.AddScoped<ICohortRepository, CohortRepository>();
+            services.AddScoped<IUserPermissionRepository, UserPermissionRepository>();
             return services;
         }
     }

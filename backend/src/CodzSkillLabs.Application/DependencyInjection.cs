@@ -15,6 +15,9 @@ namespace CodzSkillLabs.Application
             services.AddScoped<ITrainerService, TrainerService>();
             services.AddScoped<ICourseService, CourseService>();
             services.AddScoped<ICandidateService, CandidateService>();
+            services.AddScoped<IPermissionService, PermissionService>();
+            services.AddScoped<IRolePermissionService, RolePermissionService>();
+            services.AddScoped<IUserPermissionService, UserPermissionService>();
             services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
             return services;

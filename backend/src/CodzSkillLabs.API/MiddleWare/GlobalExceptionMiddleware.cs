@@ -7,12 +7,8 @@ public sealed class GlobalExceptionMiddleware(
     IServiceScopeFactory scopeFactory,
     ILogger<GlobalExceptionMiddleware> logger) : IExceptionHandler
 {
-    public async ValueTask<bool> TryHandleAsync(
-        HttpContext httpContext,
-        Exception exception,
-        CancellationToken cancellationToken)
+    public async ValueTask<bool> TryHandleAsync(HttpContext httpContext,Exception exception,CancellationToken cancellationToken)
     {
-        
         logger.LogError(
             exception,
             "An unhandled exception occurred. TraceId: {TraceId}",
