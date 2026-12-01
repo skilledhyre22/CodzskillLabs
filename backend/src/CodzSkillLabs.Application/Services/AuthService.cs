@@ -17,7 +17,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace CodzSkillLabs.Application.Services
 {
-    public class AuthService(IAuthRepository authRepository,IMapper mapper,IUnitOfWork unitOfWork,IAppEncryption appEncryption,IRoleRepository roleRepository,IUserRoleRepository userRoleRepository,IJWTProvider jWTProvider,IHttpContextService httpContextService,IConfiguration configuration,ICandidateRepository candidateRepository) : IAuthService
+    public class AuthService(IAuthRepository authRepository, IMapper mapper, IUnitOfWork unitOfWork, IAppEncryption appEncryption, IRoleRepository roleRepository, IUserRoleRepository userRoleRepository, IJWTProvider jWTProvider, IHttpContextService httpContextService, IConfiguration configuration, ICandidateRepository candidateRepository) : IAuthService
     {
         public async Task<Result<bool>> AssignRole(AssignRoleRequest model)
         {
@@ -107,10 +107,7 @@ namespace CodzSkillLabs.Application.Services
             return Result<bool>.Failure("User deletion failed", 400);
         }
 
-        public async Task<Result<IEnumerable<UserListResponse>>> FilterUsers(
-     string? role,
-     bool? isActive,
-     bool? isDeleted)
+        public async Task<Result<IEnumerable<UserListResponse>>> FilterUsers(string? role,bool? isActive,bool? isDeleted)
         {
             var users = await authRepository.FilterUsers(
                 role, isActive, isDeleted);
@@ -303,6 +300,7 @@ namespace CodzSkillLabs.Application.Services
             return Result<LoginResponse>.Success(loginResponse, "Logged In Successfully", 200);
         }
 
+
         public async Task<Result<bool>> RestoreUser(Guid id)
         {
 
@@ -435,6 +433,106 @@ namespace CodzSkillLabs.Application.Services
                     .Success(response, "User updated successfully", 200);
             }
             return Result<UserListResponse>.Failure("User update failed", 400);
+        }
+
+        public async Task<Result<bool>> MultipleAssignRequest(AssignMultipleRolesRequest model)
+        {
+            if (model.UserId == Guid.Empty || model.RoleIds == null || !model.RoleIds.Any())
+                return Result<bool>.Failure("Invalid UserId or RoleIds", 400);
+
+            var user = await authRepository.GetByIdAsync(model.UserId);
+
+            if (user is null)
+                return Result<bool>.Failure("User not found", 404);
+
+            if (user.IsDeleted)
+                return Result<bool>.Failure("Deleted user cannot be assigned roles", 400);
+
+            var roleIds = model.RoleIds.Distinct().ToList();
+
+            if (roleIds.Any(x => x == Guid.Empty))
+                return Result<bool>.Failure("Invalid RoleId", 400);
+
+
+            foreach (var roleId in roleIds)
+            {
+                var role = await roleRepository.GetByIdAsync(roleId);
+
+                if (role is null)
+                    return Result<bool>.Failure($"Role not found: {roleId}", 404);
+
+                var existingUserRole = await userRoleRepository.GetUserRole(model.UserId, roleId);
+
+                if (existingUserRole is not null)
+                    return Result<bool>.Failure($"User already has role: {role.Name}", 400);
+            }
+
+  
+            foreach (var roleId in roleIds)
+            {
+                var userRole = new UserRole
+                {
+                    UserId = model.UserId,
+                    RoleId = roleId
+                };
+
+                await userRoleRepository.AddAsync(userRole);
+            }
+
+            var result = await unitOfWork.SaveChangesAsync();
+
+            if (result > 0)
+                return Result<bool>.Success(true, "Multiple roles assigned successfully", 200);
+
+            return Result<bool>.Failure("Role assignment failed", 400);
+        }
+
+        public async Task<Result<bool>> RemoveRole(RemoveRoleRequest model)
+        {
+            if (model.UserId == Guid.Empty || model.RoleId == Guid.Empty)
+                return Result<bool>.Failure("Invalid UserId or RoleId", 400);
+
+            // Check logged-in user's authorization
+            if (!httpContextService.IsInRole("SuperAdmin"))
+                return Result<bool>.Failure("Unauthorized access", 403);
+
+            var user = await authRepository.GetByIdAsync(model.UserId);
+
+            if (user is null)
+                return Result<bool>.Failure("User not found", 404);
+
+            var role = await roleRepository.GetByIdAsync(model.RoleId);
+
+            if (role is null)
+                return Result<bool>.Failure("Role not found", 404);
+
+            var currentUserId = httpContextService.GetUserId();
+
+            // SuperAdmin cannot remove their own SuperAdmin role
+            if (currentUserId == model.UserId && role.Name == "SuperAdmin")
+                return Result<bool>.Failure("You cannot remove your own SuperAdmin role", 403);
+
+            var userRole = await userRoleRepository.GetUserRole(model.UserId, model.RoleId);
+
+            if (userRole is null)
+                return Result<bool>.Failure("User does not have this role", 404);
+
+            if (role.Name == "SuperAdmin")
+            {
+                var superAdminCount = await userRoleRepository.CountUsersByRole(model.RoleId);
+
+                if (superAdminCount <= 1)
+                    return Result<bool>.Failure("Cannot remove the last SuperAdmin role", 400);
+            }
+
+            await userRoleRepository.DeleteByIdAsync(userRole.Id);
+
+            var result = await unitOfWork.SaveChangesAsync();
+
+            if (result > 0)
+                return Result<bool>.Success(true, $"{role.Name} role removed successfully", 200);
+
+            return Result<bool>.Failure("Role removal failed", 400);
         }
     }
 }

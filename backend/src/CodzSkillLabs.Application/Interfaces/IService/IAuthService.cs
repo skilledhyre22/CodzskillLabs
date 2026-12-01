@@ -36,5 +36,9 @@ namespace CodzSkillLabs.Application.Interfaces.IService
         Task<Result<bool>> AssignRole(AssignRoleRequest model);
 
         Task<Result<LoginResponse>> GoogleLoginAsync(GoogleLoginRequest model);
+
+        Task<Result<bool>> MultipleAssignRequest(AssignMultipleRolesRequest model);
+
+        Task<Result<bool>> RemoveRole(RemoveRoleRequest model);
     }
 }
