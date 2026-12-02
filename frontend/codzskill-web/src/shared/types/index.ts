@@ -219,3 +219,98 @@ export interface CohortUpdateStatus
   id:string,
   status:CohortStatus
 }
+
+export interface PermissionRequest
+{
+  name:string,
+  description:string
+}
+
+export interface PermissionResponse
+{
+  id:string,
+  name:string,
+  description:string
+}
+
+export interface PermissionUpdateRequest
+{
+  id:string,
+  name:string,
+  description:string
+}
+
+export interface RolePermissionRequest
+{
+   roleId:string,
+   permissionId:string[]
+}
+
+export interface RolePermissionResponse
+{
+
+   id:string,
+   roleId:string,
+   permissionId:string,
+   roleName:string,
+   permissionName:string
+
+}
+
+export interface RolePermissionUpdateRequest
+{
+   id:string,
+   roleId:string,
+   permissionId:string
+}
+
+export interface UserPermissionRequest
+{
+   userId:string,
+   permissionId:string,
+   isGranted:boolean
+}
+
+export interface UserPermissionResponse
+{
+   id:string,
+   userId:string,
+   userName:string,
+   permissionId:string,
+   permissionName:string,
+   isGranted:boolean
+}
+
+
+export interface UserPermissionUpdateRequest
+{
+   id:string,
+   isGranted:boolean
+}
+
+export interface AssignMultipleRolesRequest
+{
+   userId:string,
+   roleIds:string[]
+}
+
+export interface RemoveRoleRequest
+{
+   userId:string,
+   roleId:string
+}
+
+export interface UserRoleResponse {
+    roleId: string;
+    roleName: string;
+}
+
+export interface UserDetailsResponse {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    roles: UserRoleResponse[];
+    isActive: boolean;
+    isDeleted: boolean;
+}

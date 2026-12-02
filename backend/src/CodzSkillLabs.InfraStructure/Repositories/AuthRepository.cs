@@ -78,19 +78,25 @@ namespace CodzSkillLabs.InfraStructure.Repositories
         .FirstOrDefaultAsync(x => x.Id == id))!; ;
         }
 
-        public async Task<UserListResponse?> GetUserByIdForSuperAdmin(Guid id)
+        public async Task<UserDetailsResponse?> GetUserByIdForSuperAdmin(Guid id)
         {
             return await context.Users
                 .Where(u => u.Id == id)
-                .Select(u => new UserListResponse
+                .Select(u => new UserDetailsResponse
                 {
                     Id = u.Id,
                     FirstName = u.FirstName,
                     LastName = u.LastName,
                     Email = u.Email,
-                    Role = u.UserRoles
-                        .Select(ur => ur.Role.Name)
+
+                    Roles = u.UserRoles
+                        .Select(ur => new UserRoleResponse
+                        {
+                            RoleId = ur.RoleId,
+                            RoleName = ur.Role.Name
+                        })
                         .ToList(),
+
                     IsActive = u.IsActive,
                     IsDeleted = u.IsDeleted
                 })

@@ -18,7 +18,7 @@ namespace CodzSkillLabs.Application.Interfaces.IService
 
         Task<Result<IEnumerable<UserListResponse>>> GetAllUsers();
 
-        Task<Result<UserListResponse>> GetUserById(Guid id);
+        Task<Result<UserDetailsResponse>> GetUserById(Guid id);
 
         Task<Result<UserListResponse>> UpdateUser(Guid id,SuperAdminUpdateUserRequest model);
 

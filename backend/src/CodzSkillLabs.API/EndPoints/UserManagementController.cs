@@ -21,7 +21,7 @@ namespace CodzSkillLabs.API.EndPoints
 
         [Authorize]
         [HttpGet("get-user/{id:guid}")]
-        public async Task<Result<UserListResponse>> GetUserById(Guid id)
+        public async Task<Result<UserDetailsResponse>> GetUserById(Guid id)
         {
             return await authService.GetUserById(id);
         }

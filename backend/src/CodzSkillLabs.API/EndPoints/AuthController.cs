@@ -48,5 +48,20 @@ namespace CodzSkillLabs.API.EndPoints
         {
             return await authService.UpdateProfile(model);
         }
+
+        [Authorize]
+        [HttpPost("assign-multiple-roles")]
+        public async Task<Result<bool>> MultipleAssignRequest(AssignMultipleRolesRequest model)
+        {
+            return await authService.MultipleAssignRequest(model);
+        }
+
+        [Authorize]
+        [HttpDelete("remove-role")]
+        public async Task<Result<bool>> RemoveRole(RemoveRoleRequest model)
+        {
+            return await authService.RemoveRole(model);
+        }
+
     }
 }

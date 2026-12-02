@@ -13,51 +13,83 @@ namespace CodzSkillLabs.Application.Services
 {
     public class RolePermissionService(IRolePermissionRepository rolePermissionRepository,IUnitOfWork unitOfWork,IMapper mapper,IPermissionRepository permissionRepository,IRoleRepository roleRepository):IRolePermissionService
     {
-        public async Task<Result<RolePermissionResponse>> CreateRolePermission(RolePermissionRequest model)
+        public async Task<Result<IEnumerable<RolePermissionResponse>>> CreateRolePermission(
+    RolePermissionRequest model)
         {
+            if (model.RoleId == Guid.Empty ||
+                model.PermissionIds == null ||
+                !model.PermissionIds.Any())
+            {
+                return Result<IEnumerable<RolePermissionResponse>>.Failure(
+                    "Invalid RoleId or PermissionIds", 400);
+            }
+
             var role = await roleRepository.GetByIdAsync(model.RoleId);
 
             if (role is null)
-            {
-                return Result<RolePermissionResponse>.Failure(
+                return Result<IEnumerable<RolePermissionResponse>>.Failure(
                     "Role Not Found", 404);
+
+            var permissionIds = model.PermissionIds.Distinct().ToList();
+
+            if (permissionIds.Any(x => x == Guid.Empty))
+                return Result<IEnumerable<RolePermissionResponse>>.Failure(
+                    "Invalid PermissionId", 400);
+
+            var permissionList = new List<Permission>();
+
+            // Validate permissions and duplicate mappings
+            foreach (var permissionId in permissionIds)
+            {
+                var permission = await permissionRepository.GetByIdAsync(permissionId);
+
+                if (permission is null)
+                    return Result<IEnumerable<RolePermissionResponse>>.Failure(
+                        $"Permission Not Found: {permissionId}", 404);
+
+                var isExists = await rolePermissionRepository.FirstOrDefaultAsync(
+                    x => x.RoleId == model.RoleId &&
+                         x.PermissionId == permissionId);
+
+                if (isExists is not null)
+                    return Result<IEnumerable<RolePermissionResponse>>.Failure(
+                        $"Permission Already Assigned: {permission.Name}", 400);
+
+                permissionList.Add(permission);
             }
 
-            var permission = await permissionRepository.GetByIdAsync(model.PermissionId);
+            var responses = new List<RolePermissionResponse>();
 
-            if (permission is null)
+            // Create mappings
+            foreach (var permission in permissionList)
             {
-                return Result<RolePermissionResponse>.Failure(
-                    "Permission Not Found", 404);
-            }
+                var rolePermission = new RolePermission
+                {
+                    RoleId = model.RoleId,
+                    PermissionId = permission.Id
+                };
 
-            var isExists = await rolePermissionRepository.FirstOrDefaultAsync(
-                x => x.RoleId == model.RoleId &&
-                     x.PermissionId == model.PermissionId);
+                await rolePermissionRepository.AddAsync(rolePermission);
 
-            if (isExists is not null)
-            {
-                return Result<RolePermissionResponse>.Failure(
-                    "Permission Already Assigned To This Role", 400);
-            }
-
-            var rolePermission = mapper.Map<RolePermission>(model);
-
-            await rolePermissionRepository.AddAsync(rolePermission);
-
-            var returnValue = await unitOfWork.SaveChangesAsync();
-
-            if (returnValue > 0)
-            {
                 var response = mapper.Map<RolePermissionResponse>(rolePermission);
+
+                response.RoleName = role.Name;
                 response.PermissionName = permission.Name;
-                response.RoleName= role.Name;
-                return Result<RolePermissionResponse>.Success(
-                    response, "Permission Assigned To Role Successfully", 201);
+
+                responses.Add(response);
             }
 
-            return Result<RolePermissionResponse>.Failure(
-                "Error In Assigning Permission To Role", 400);
+            var result = await unitOfWork.SaveChangesAsync();
+
+            if (result > 0)
+            {
+                return Result<IEnumerable<RolePermissionResponse>>.Success(
+                    responses,
+                    "Permissions Assigned To Role Successfully", 201);
+            }
+
+            return Result<IEnumerable<RolePermissionResponse>>.Failure(
+                "Error In Assigning Permissions To Role", 400);
         }
 
         public async Task<Result<RolePermissionResponse>> DeleteRolePermission(Guid id)

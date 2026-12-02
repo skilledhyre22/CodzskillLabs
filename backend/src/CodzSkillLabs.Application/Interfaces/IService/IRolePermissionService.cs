@@ -8,7 +8,7 @@ namespace CodzSkillLabs.Application.Interfaces.IService
 {
     public interface IRolePermissionService
     {
-        Task<Result<RolePermissionResponse>> CreateRolePermission(RolePermissionRequest model);
+        Task<Result<IEnumerable<RolePermissionResponse>>> CreateRolePermission(RolePermissionRequest model);
 
         Task<Result<IEnumerable<RolePermissionResponse>>> GetAllRolePermissions();
 

@@ -16,7 +16,7 @@ namespace CodzSkillLabs.Application.Interfaces.IRepository
 
         Task<IEnumerable<UserListResponse>> GetAllUsers();
 
-        Task<UserListResponse?> GetUserByIdForSuperAdmin(Guid id);
+        Task<UserDetailsResponse?> GetUserByIdForSuperAdmin(Guid id);
 
         Task<IEnumerable<UserListResponse>> SearchUser(string? name, string? email);
 

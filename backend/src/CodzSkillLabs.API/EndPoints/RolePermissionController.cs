@@ -11,7 +11,7 @@ namespace CodzSkillLabs.API.EndPoints
     public class RolePermissionController(IRolePermissionService rolePermissionService) : ControllerBase
     {
         [HttpPost("create-role-permission")]
-        public async Task<Result<RolePermissionResponse>> CreateRolePermission(RolePermissionRequest model)
+        public async Task<Result<IEnumerable<RolePermissionResponse>>> CreateRolePermission(RolePermissionRequest model)
         {
             return await rolePermissionService.CreateRolePermission(model);
         }

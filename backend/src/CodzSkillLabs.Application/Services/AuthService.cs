@@ -151,14 +151,23 @@ namespace CodzSkillLabs.Application.Services
 
         }
 
-        public async Task<Result<UserListResponse>> GetUserById(Guid id)
+        public async Task<Result<UserDetailsResponse>> GetUserById(Guid id)
         {
-           var users= await authRepository.GetUserByIdForSuperAdmin(id);
-            if(users is not null)
+            var user = await authRepository.GetUserByIdForSuperAdmin(id);
+
+            if (user is not null)
             {
-                return Result<UserListResponse>.Success(users, "Specific User Fetched", 200);
+                return Result<UserDetailsResponse>.Success(
+                    user,
+                    "Specific User Fetched",
+                    200
+                );
             }
-            return Result<UserListResponse>.Failure("No user founded to fetch", 400);
+
+            return Result<UserDetailsResponse>.Failure(
+                "No user found to fetch",
+                404
+            );
         }
 
         public async Task<Result<IEnumerable<UserListResponse>>> GetUsers(int pageNo, int pageSize)
@@ -492,7 +501,6 @@ namespace CodzSkillLabs.Application.Services
             if (model.UserId == Guid.Empty || model.RoleId == Guid.Empty)
                 return Result<bool>.Failure("Invalid UserId or RoleId", 400);
 
-            // Check logged-in user's authorization
             if (!httpContextService.IsInRole("SuperAdmin"))
                 return Result<bool>.Failure("Unauthorized access", 403);
 
@@ -508,7 +516,6 @@ namespace CodzSkillLabs.Application.Services
 
             var currentUserId = httpContextService.GetUserId();
 
-            // SuperAdmin cannot remove their own SuperAdmin role
             if (currentUserId == model.UserId && role.Name == "SuperAdmin")
                 return Result<bool>.Failure("You cannot remove your own SuperAdmin role", 403);
 

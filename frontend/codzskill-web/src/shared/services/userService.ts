@@ -1,13 +1,13 @@
 import { apiClient } from "../api/axiosInstance";
-import type { AssignRoleRequest, SuperAdminUpdateRequest, UpdateUserStatusRequest, UserListResponse } from "../types";
+import type { AssignRoleRequest, SuperAdminUpdateRequest, UpdateUserStatusRequest, UserDetailsResponse, UserListResponse } from "../types";
 import type { Result } from "../utilis/result";
 
 export const getAllUsers=async():Promise<Result<UserListResponse[]>>=>{
     return (await apiClient.get<Result<UserListResponse[]>>("usermanagement/all-users"))?.data
 }
 
-export const getUserById=async(id:string):Promise<Result<UserListResponse>>=>{
-    return (await apiClient.get<Result<UserListResponse>>("usermanagement/get-user/"+ id))?.data
+export const getUserById=async(id:string):Promise<Result<UserDetailsResponse>>=>{
+    return (await apiClient.get<Result<UserDetailsResponse>>("usermanagement/get-user/"+ id))?.data
 }
 
 export const updateUser =async(id:string,model: SuperAdminUpdateRequest):Promise<Result<UserListResponse>> => {

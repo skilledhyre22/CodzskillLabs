@@ -26,7 +26,7 @@ const GetAllUsers = () => {
 
   const navigate = useNavigate();
 
-  // Fetch roles dynamically from database
+ 
   const allRoles = () => {
     getRoles().then((response) => {
       if (response.isSuccess) {
@@ -37,7 +37,7 @@ const GetAllUsers = () => {
     });
   };
 
-  // Fetch all users
+  
   const fetchAllUsers = () => {
     setLoading(true);
 
@@ -53,7 +53,6 @@ const GetAllUsers = () => {
       .finally(() => setLoading(false));
   };
 
-  // Search users
   const handleSearch = () => {
     setLoading(true);
     setIsSearched(true);
@@ -70,7 +69,7 @@ const GetAllUsers = () => {
       .finally(() => setLoading(false));
   };
 
-  // Filter users
+
   const handleFilter = () => {
     setLoading(true);
     setIsSearched(true);
@@ -91,7 +90,7 @@ const GetAllUsers = () => {
       .finally(() => setLoading(false));
   };
 
-  // Clear search and filters
+  
   const clearFilters = () => {
     setName("");
     setEmail("");
