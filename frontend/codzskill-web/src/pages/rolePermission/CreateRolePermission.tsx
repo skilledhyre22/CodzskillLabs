@@ -25,6 +25,7 @@ const CreateRolePermission = () => {
     const submit = async (model: RolePermissionRequest) => {
 
         const response = await createRolePermission(model);
+        console.log(response)
 
         if (response.isSuccess) {
             toast.success(response.message);
@@ -135,7 +136,7 @@ const CreateRolePermission = () => {
 
                             <select
                                 multiple
-                                {...register("permissionId", {
+                                {...register("permissionIds", {
                                     validate: (value) =>
                                         value?.length > 0 ||
                                         "Please select at least one permission"
@@ -158,9 +159,9 @@ const CreateRolePermission = () => {
                                 Hold Ctrl (Windows) or Command (Mac) to select multiple permissions.
                             </p>
 
-                            {errors.permissionId && (
+                            {errors.permissionIds && (
                                 <p className="mt-1 text-xs text-red-500">
-                                    {errors.permissionId.message}
+                                    {errors.permissionIds.message}
                                 </p>
                             )}
                         </div>

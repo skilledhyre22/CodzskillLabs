@@ -20,7 +20,7 @@ namespace CodzSkillLabs.API.EndPoints
     [ApiController]
     public class CourseController(ISender sender) : ControllerBase
     {
-        [Authorize]
+        [Authorize(Policy = "Course.Create")]
         [HttpPost("create-course")]
         public async Task<Result<CourseResponse>> CreateCourse(CourseRequest model)
         {

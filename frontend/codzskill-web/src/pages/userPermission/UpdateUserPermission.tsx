@@ -1,5 +1,5 @@
 
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import type { UserPermissionUpdateRequest } from "../../shared/types";
 import {
@@ -16,6 +16,7 @@ const UpdateUserPermission = () => {
         register,
         handleSubmit,
         reset,
+        control,
         formState: { errors, isSubmitting }
     } = useForm<UserPermissionUpdateRequest>();
 
@@ -24,7 +25,7 @@ const UpdateUserPermission = () => {
 
         const response = await getUserPermissionById(id);
 
-        if (response.isSuccess) {
+        if (response.isSuccess && response.data) {
             reset({
                 id: response.data.id,
                 isGranted: response.data.isGranted
@@ -64,46 +65,56 @@ const UpdateUserPermission = () => {
 
                     <input type="hidden" {...register("id")} />
 
+                    {/* Permission Access */}
                     <div>
                         <label className="mb-3 block text-sm font-semibold text-gray-700">
                             Permission Access
                         </label>
 
-                        <div className="flex gap-6">
-                            <label className="flex items-center gap-2">
-                                <input
-                                    type="radio"
-                                    value="true"
-                                    {...register("isGranted", {
-                                        setValueAs: value => value === "true",
-                                        validate: value =>
-                                            typeof value === "boolean" ||
-                                            "Please select permission access"
-                                    })}
-                                    className="accent-violet-600"
-                                />
-                                <span className="text-sm text-gray-700">
-                                    Allow
-                                </span>
-                            </label>
+                        <Controller
+                            name="isGranted"
+                            control={control}
+                            rules={{
+                                validate: (value) =>
+                                    typeof value === "boolean" ||
+                                    "Please select permission access"
+                            }}
+                            render={({ field }) => (
+                                <div className="flex gap-6">
 
-                            <label className="flex items-center gap-2">
-                                <input
-                                    type="radio"
-                                    value="false"
-                                    {...register("isGranted", {
-                                        setValueAs: value => value === "true",
-                                        validate: value =>
-                                            typeof value === "boolean" ||
-                                            "Please select permission access"
-                                    })}
-                                    className="accent-red-600"
-                                />
-                                <span className="text-sm text-gray-700">
-                                    Deny
-                                </span>
-                            </label>
-                        </div>
+                                    {/* Allow */}
+                                    <label className="flex cursor-pointer items-center gap-2">
+                                        <input
+                                            type="radio"
+                                            name={field.name}
+                                            checked={field.value === true}
+                                            onChange={() => field.onChange(true)}
+                                            className="accent-violet-600"
+                                        />
+
+                                        <span className="text-sm text-gray-700">
+                                            Allow
+                                        </span>
+                                    </label>
+
+                                    {/* Deny */}
+                                    <label className="flex cursor-pointer items-center gap-2">
+                                        <input
+                                            type="radio"
+                                            name={field.name}
+                                            checked={field.value === false}
+                                            onChange={() => field.onChange(false)}
+                                            className="accent-red-600"
+                                        />
+
+                                        <span className="text-sm text-gray-700">
+                                            Deny
+                                        </span>
+                                    </label>
+
+                                </div>
+                            )}
+                        />
 
                         {errors.isGranted && (
                             <p className="mt-1 text-sm text-red-500">

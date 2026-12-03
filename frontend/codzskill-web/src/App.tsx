@@ -28,6 +28,15 @@ import GetCohortDetails from "./pages/cohort/GetCohortDetails";
 import CohortByCourse from "./pages/cohort/CohortByCourse";
 
 import GetAllCohorts from "./pages/cohort/GetAllCohorts";
+import CreatePermission from "./pages/permission/CreatePermission";
+import GetAllPermissions from "./pages/permission/GetAllPermissions";
+import UpdatePermission from "./pages/permission/UpdatePermission";
+import CreateRolePermission from "./pages/rolePermission/CreateRolePermission";
+import UpdateRolePermission from "./pages/rolePermission/UpdateRolePermission";
+import GetAllRolePermissions from "./pages/rolePermission/GetAllRolePermissions";
+import CreateUserPermission from "./pages/userPermission/CreateUserPermission";
+import UpdateUserPermission from "./pages/userPermission/UpdateUserPermission";
+import GetAllUserPermissions from "./pages/userPermission/GetAllUserPermissions";
 
 
 // // import { AuthProvider } from './app/providers/AuthProvider';
@@ -92,6 +101,15 @@ export const App: React.FC = () => {
             <Route path="/update-cohort/:id" element={<UpdateCohort/>}></Route>
             <Route path="/cohort/:id" element={<GetCohortDetails/>}></Route>
             <Route path="/cohort-by-course/:id" element={<CohortByCourse/>}></Route>
+            <Route path="/create-permission" element={<CreatePermission/>}></Route>
+            <Route path="/get-permissions" element={<GetAllPermissions/>}></Route>
+            <Route path="/update-permission/:id" element={<UpdatePermission/>}></Route>
+            <Route path="/create-role-permission" element={<CreateRolePermission/>}></Route>
+            <Route path="/update-role-permission/:id" element={<UpdateRolePermission/>}></Route>
+            <Route path="/get-role-permissions" element={<GetAllRolePermissions/>}></Route>
+            <Route path="/create-user-permission" element={<CreateUserPermission/>}></Route>
+            <Route path="/update-user-permission/:id" element={<UpdateUserPermission/>}></Route>
+            <Route path="/get-user-permission" element={<GetAllUserPermissions/>}></Route>
            </Routes>
           </BrowserRouter>
           </> 

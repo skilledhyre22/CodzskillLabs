@@ -1,4 +1,5 @@
-import { useForm } from "react-hook-form";
+
+import { useForm, Controller } from "react-hook-form";
 import type {
     PermissionResponse,
     UserListResponse,
@@ -16,6 +17,7 @@ const CreateUserPermission = () => {
     const {
         register,
         handleSubmit,
+        control,
         formState: { errors, isSubmitting },
         reset
     } = useForm<UserPermissionRequest>();
@@ -27,7 +29,7 @@ const CreateUserPermission = () => {
         const response = await getAllUsers();
 
         if (response.isSuccess) {
-            SetUsers(response.data);
+            SetUsers(response.data ?? []);
         } else {
             toast.error(response.problemDetails?.title);
         }
@@ -37,7 +39,7 @@ const CreateUserPermission = () => {
         const response = await getAllPermissions();
 
         if (response.isSuccess) {
-            SetPermissions(response.data);
+            SetPermissions(response.data ?? []);
         } else {
             toast.error(response.problemDetails?.title);
         }
@@ -87,11 +89,15 @@ const CreateUserPermission = () => {
                         >
                             <option value="">Select User</option>
 
-                            {users.map((user) => (
-                                <option key={user.id} value={user.id}>
-                                    {user.firstName} {user.lastName} ({user.email})
-                                </option>
-                            ))}
+                          {users.map((user) => (
+    <option key={user.id} value={user.id}>
+        {user.firstName} {user.lastName} ({user.email})
+        {" - "}
+       role: {user.role?.length > 0
+            ? user.role.join(", ")
+            : "No Role"}
+    </option>
+))}
                         </select>
 
                         {errors.userId && (
@@ -129,47 +135,56 @@ const CreateUserPermission = () => {
                         )}
                     </div>
 
-                    {/* IsGranted */}
+                    {/* Permission Access */}
                     <div>
                         <label className="mb-3 block text-sm font-semibold text-gray-700">
                             Permission Access
                         </label>
 
-                        <div className="flex gap-6">
-                            <label className="flex items-center gap-2">
-                                <input
-                                    type="radio"
-                                    value="true"
-                                    {...register("isGranted", {
-                                        setValueAs: (value) => value === "true",
-                                        validate: (value) =>
-                                            typeof value === "boolean" ||
-                                            "Please select permission access"
-                                    })}
-                                    className="accent-violet-600"
-                                />
-                                <span className="text-sm text-gray-700">
-                                    Allow
-                                </span>
-                            </label>
+                        <Controller
+                            name="isGranted"
+                            control={control}
+                            rules={{
+                                validate: (value) =>
+                                    typeof value === "boolean" ||
+                                    "Please select permission access"
+                            }}
+                            render={({ field }) => (
+                                <div className="flex gap-6">
 
-                            <label className="flex items-center gap-2">
-                                <input
-                                    type="radio"
-                                    value="false"
-                                    {...register("isGranted", {
-                                        setValueAs: (value) => value === "true",
-                                        validate: (value) =>
-                                            typeof value === "boolean" ||
-                                            "Please select permission access"
-                                    })}
-                                    className="accent-red-600"
-                                />
-                                <span className="text-sm text-gray-700">
-                                    Deny
-                                </span>
-                            </label>
-                        </div>
+                                    {/* Allow */}
+                                    <label className="flex cursor-pointer items-center gap-2">
+                                        <input
+                                            type="radio"
+                                            name={field.name}
+                                            checked={field.value === true}
+                                            onChange={() => field.onChange(true)}
+                                            className="accent-violet-600"
+                                        />
+
+                                        <span className="text-sm text-gray-700">
+                                            Allow
+                                        </span>
+                                    </label>
+
+                                    {/* Deny */}
+                                    <label className="flex cursor-pointer items-center gap-2">
+                                        <input
+                                            type="radio"
+                                            name={field.name}
+                                            checked={field.value === false}
+                                            onChange={() => field.onChange(false)}
+                                            className="accent-red-600"
+                                        />
+
+                                        <span className="text-sm text-gray-700">
+                                            Deny
+                                        </span>
+                                    </label>
+
+                                </div>
+                            )}
+                        />
 
                         {errors.isGranted && (
                             <p className="mt-1 text-sm text-red-500">
@@ -178,6 +193,7 @@ const CreateUserPermission = () => {
                         )}
                     </div>
 
+                    {/* Submit */}
                     <button
                         type="submit"
                         disabled={isSubmitting}

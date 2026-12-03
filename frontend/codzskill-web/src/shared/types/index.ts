@@ -243,7 +243,7 @@ export interface PermissionUpdateRequest
 export interface RolePermissionRequest
 {
    roleId:string,
-   permissionId:string[]
+   permissionIds:string[]
 }
 
 export interface RolePermissionResponse

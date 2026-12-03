@@ -37,6 +37,8 @@ namespace CodzSkillLabs.InfraStructure
             services.AddScoped<ICandidateRepository, CandidateRepository>();
             services.AddScoped<ICohortRepository, CohortRepository>();
             services.AddScoped<IUserPermissionRepository, UserPermissionRepository>();
+            services.AddScoped<IPermissionRepository, PermissionRepository>();
+            services.AddScoped<IRolePermissionRepository, RolePermissionRepository>();
             return services;
         }
     }

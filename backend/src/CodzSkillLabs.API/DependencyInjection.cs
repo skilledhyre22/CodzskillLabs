@@ -1,10 +1,12 @@
 ﻿using System.Text;
 using System.Threading.RateLimiting;
 using Carter;
+using CodzSkillLabs.API.Authorization;
 using CodzSkillLabs.API.MiddleWare;
 using CodzSkillLabs.Application;
 using CodzSkillLabs.InfraStructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
 
 namespace CodzSkillLabs.API
@@ -16,6 +18,8 @@ namespace CodzSkillLabs.API
            services.AddCarter();
             services.AddCors();
             services.AddControllers();
+            services.AddScoped<IAuthorizationHandler,PermissionAuthorizationHandler>();
+            services.AddAuthorization();
             services.AddExceptionHandler<GlobalExceptionMiddleware>();
             services.AddProblemDetails();
             services.AddRateLimiter(options =>
@@ -66,7 +70,11 @@ namespace CodzSkillLabs.API
            services.AddPersistanceService(configuration).AddApplicationService();
             services.AddAuthentication(options =>
             {
-                options.DefaultAuthenticateScheme= JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultForbidScheme = JwtBearerDefaults.AuthenticationScheme;
+
             }).AddJwtBearer(options =>
             {
                 options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
@@ -84,7 +92,14 @@ namespace CodzSkillLabs.API
                 options.ClientId = configuration["GoogleAuth:ClientId"]!;
                 options.ClientSecret = configuration["GoogleAuth:ClientSecret"]!;
             });
-            services.AddAuthorization();
+            services.AddAuthorization(options =>
+            {
+                options.AddPolicy("Course.Create", policy =>
+                {
+                    policy.Requirements.Add(
+                        new PermissionRequirement("Course.Create"));
+                });
+            });
             
             return services;
         }

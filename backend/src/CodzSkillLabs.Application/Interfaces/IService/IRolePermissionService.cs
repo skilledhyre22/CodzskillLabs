@@ -16,6 +16,6 @@ namespace CodzSkillLabs.Application.Interfaces.IService
 
         Task<Result<RolePermissionResponse>> GetRolePermissionById(Guid id);
 
-        Task<Result<RolePermissionResponse>> DeleteRolePermission(Guid id);)
+        Task<Result<RolePermissionResponse>> DeleteRolePermission(Guid id);
     }
 }

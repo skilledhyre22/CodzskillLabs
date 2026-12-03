@@ -12,7 +12,7 @@ using static Google.Apis.Requests.BatchRequest;
 
 namespace CodzSkillLabs.Application.Services
 {
-    public class PermissionService(IPermissionRepository permissionRepository,IMapper mapper,IUnitOfWork unitOfWork) : IPermissionService
+    public class PermissionService(IPermissionRepository permissionRepository,IMapper mapper,IUnitOfWork unitOfWork,IUserPermissionRepository userPermissionRepository,IRolePermissionRepository rolePermissionRepository) : IPermissionService
     {
         public async Task<Result<PermissionResponse>> CreatePermission(PermissionRequest model)
         {
@@ -54,20 +54,48 @@ namespace CodzSkillLabs.Application.Services
         public async Task<Result<PermissionResponse>> DeletePermission(Guid id)
         {
             var permission = await permissionRepository.GetByIdAsync(id);
-            if(permission is null)
+
+            if (permission is null)
             {
-                return Result<PermissionResponse>.Failure("No Permission Found", 400);
+                return Result<PermissionResponse>.Failure(
+                    "No Permission Found", 404);
             }
+
+            var isAssignedToRole =
+                await rolePermissionRepository.FirstOrDefaultAsync(
+                    x => x.PermissionId == id);
+
+            if (isAssignedToRole is not null)
+            {
+                return Result<PermissionResponse>.Failure(
+                    "Cannot delete Permission. It is assigned to a Role.", 400);
+            }
+
+            var isAssignedToUser =
+                await userPermissionRepository.FirstOrDefaultAsync(
+                    x => x.PermissionId == id);
+
+            if (isAssignedToUser is not null)
+            {
+                return Result<PermissionResponse>.Failure(
+                    "Cannot delete Permission. It is assigned to a User.", 400);
+            }
+
             await permissionRepository.DeleteByIdAsync(id);
-           var returnValue = await unitOfWork.SaveChangesAsync();
-            if(returnValue > 0)
+
+            var result = await unitOfWork.SaveChangesAsync();
+
+            if (result > 0)
             {
                 var response = mapper.Map<PermissionResponse>(permission);
-                return Result<PermissionResponse>.Success(response, "Permission Deleted Successfully", 200);
-            }
-            return Result<PermissionResponse>.Failure("Their is an problem deleting Permission",400);
-        }
 
+                return Result<PermissionResponse>.Success(
+                    response, "Permission Deleted Successfully", 200);
+            }
+
+            return Result<PermissionResponse>.Failure(
+                "Error in deleting Permission", 400);
+        }
         public async Task<Result<IEnumerable<PermissionResponse>>> GetAllPermissions()
         {
             var permissions = await permissionRepository.GetAllAsync();

@@ -31,6 +31,7 @@ const GetAllPermissions = () => {
       const response=await deletePermissionById(id as string)
       if(response.isSuccess){
         toast.success(response.message)
+        await fetchAllPermissions()
       }
       else{
         toast.error(response.problemDetails?.title)

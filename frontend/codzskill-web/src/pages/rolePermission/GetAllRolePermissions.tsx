@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { RolePermissionResponse } from "../../shared/types";
 import { getAllRolePermissions } from "../../shared/services/rolePermissionService";
 import { toast } from "react-toastify";
-import { deletePermissionById } from "../../shared/services/permissionService";
+import { deleteRolePermission } from "../../shared/services/rolePermissionService";
 import { useNavigate } from "react-router-dom";
 
 const GetAllRolePermissions = () => {
@@ -32,15 +32,17 @@ const GetAllRolePermissions = () => {
         fetchAllRolePermissions();
     }, []);
 
-const deleteRolePermission=async(id:string)=>{
-    const response=await deletePermissionById(id as string)
-    if(response.isSuccess){
-        toast.success(response.message)
+const deleteRolePermissionHandler = async (id: string) => {
+    const response = await deleteRolePermission(id);
+
+    if (response.isSuccess) {
+        toast.success(response.message);
+        fetchAllRolePermissions();
     }
-    else{
-        toast.error(response.problemDetails?.title)
+    else {
+        toast.error(response.problemDetails?.title);
     }
-}
+};
 
     return (
         <div className="min-h-screen bg-gray-50 p-6">
@@ -170,7 +172,7 @@ const deleteRolePermission=async(id:string)=>{
                                 <div className="mt-5 border-t border-gray-100 pt-4">
     <button
         type="button"
-        onClick={() => deleteRolePermission(rolepermission.id)}
+        onClick={() => deleteRolePermissionHandler(rolepermission.id)}
         className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:border-red-300 hover:bg-red-100 active:scale-[0.98]"
     >
         <span>🗑️</span>

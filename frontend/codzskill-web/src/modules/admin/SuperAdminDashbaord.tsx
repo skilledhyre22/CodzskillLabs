@@ -5,18 +5,33 @@ import { authToken } from "../../shared/api/axiosInstance";
 import { toast } from "react-toastify";
 import { getUserRole } from "../../shared/services/authService";
 
+// Existing Components
 import GetAllUsers from "../../pages/superadmin/GetAllUsers";
 import GetAllCourses from "../../pages/course/GetAllCourses";
 import GetAllTrainers from "../../pages/trainer/GetAllTrainers";
-
 import GetAllCohorts from "../../pages/cohort/GetAllCohorts";
+
+// Permission Components
+import CreatePermission from "../../pages/permission/CreatePermission";
+import GetAllPermissions from "../../pages/permission/GetAllPermissions";
+
+// Role Permission Components
+import CreateRolePermission from "../../pages/rolePermission/CreateRolePermission";
+import GetAllRolePermissions from "../../pages/rolePermission/GetAllRolePermissions";
+
+// User Permission Components
+import CreateUserPermission from "../../pages/userPermission/CreateUserPermission";
+import GetAllUserPermissions from "../../pages/userPermission/GetAllUserPermissions";
 
 type DashboardSection =
   | "dashboard"
   | "users"
   | "applications"
   | "courses"
-  | "cohorts";
+  | "cohorts"
+  | "permissions"
+  | "rolePermissions"
+  | "userPermissions";
 
 const SuperAdminDashboard = () => {
   const navigate = useNavigate();
@@ -31,6 +46,7 @@ const SuperAdminDashboard = () => {
     navigate("/login", { replace: true });
   };
 
+  // Sidebar Menu Items
   const menuItems: {
     id: DashboardSection;
     label: string;
@@ -41,23 +57,41 @@ const SuperAdminDashboard = () => {
     { id: "applications", label: "Trainer Applications", icon: "▤" },
     { id: "courses", label: "Course Management", icon: "▣" },
     { id: "cohorts", label: "Cohort Management", icon: "▦" },
+    { id: "permissions", label: "Permission Management", icon: "🔐" },
+    { id: "rolePermissions", label: "Role Permissions", icon: "🛡️" },
+    { id: "userPermissions", label: "User Permissions", icon: "👤" },
   ];
 
+  // Section Title
   const getSectionTitle = () => {
     switch (activeSection) {
       case "users":
         return "User Management";
+
       case "applications":
         return "Trainer Applications";
+
       case "courses":
         return "Course Management";
+
       case "cohorts":
         return "Cohort Management";
+
+      case "permissions":
+        return "Permission Management";
+
+      case "rolePermissions":
+        return "Role Permission Management";
+
+      case "userPermissions":
+        return "User Permission Management";
+
       default:
         return "Dashboard";
     }
   };
 
+  // Render Selected Section
   const renderContent = () => {
     switch (activeSection) {
       case "users":
@@ -71,6 +105,30 @@ const SuperAdminDashboard = () => {
 
       case "cohorts":
         return <GetAllCohorts />;
+
+      case "permissions":
+        return (
+          <div className="space-y-6">
+            <CreatePermission />
+            <GetAllPermissions />
+          </div>
+        );
+
+      case "rolePermissions":
+        return (
+          <div className="space-y-6">
+            <CreateRolePermission />
+            <GetAllRolePermissions />
+          </div>
+        );
+
+      case "userPermissions":
+        return (
+          <div className="space-y-6">
+            <CreateUserPermission />
+            <GetAllUserPermissions />
+          </div>
+        );
 
       default:
         return (
@@ -93,6 +151,7 @@ const SuperAdminDashboard = () => {
               </div>
 
               <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full border-[35px] border-white/10" />
+
               <div className="pointer-events-none absolute -bottom-28 right-40 h-64 w-64 rounded-full bg-white/5" />
             </section>
 
@@ -135,6 +194,30 @@ const SuperAdminDashboard = () => {
                       "View cohorts created under different courses.",
                     icon: "🎓",
                     color: "bg-violet-50",
+                  },
+                  {
+                    id: "permissions" as const,
+                    title: "Permission Management",
+                    description:
+                      "Create and manage platform permissions.",
+                    icon: "🔐",
+                    color: "bg-blue-50",
+                  },
+                  {
+                    id: "rolePermissions" as const,
+                    title: "Role Permissions",
+                    description:
+                      "Assign and manage permissions for roles.",
+                    icon: "🛡️",
+                    color: "bg-purple-50",
+                  },
+                  {
+                    id: "userPermissions" as const,
+                    title: "User Permissions",
+                    description:
+                      "Assign and manage direct user permissions.",
+                    icon: "👤",
+                    color: "bg-teal-50",
                   },
                 ].map((item) => (
                   <button
@@ -187,6 +270,7 @@ const SuperAdminDashboard = () => {
             <h1 className="text-lg font-bold tracking-wide">
               CodzSkill
             </h1>
+
             <p className="text-xs text-slate-400">
               Labs Administration
             </p>
@@ -194,7 +278,7 @@ const SuperAdminDashboard = () => {
         </div>
 
         {/* Navigation */}
-        <div className="px-5 py-7">
+        <div className="overflow-y-auto px-5 py-7">
           <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-slate-500">
             Main Menu
           </p>
@@ -229,7 +313,10 @@ const SuperAdminDashboard = () => {
               <p className="truncate text-sm font-semibold">
                 Super Admin
               </p>
-              <p className="text-xs text-slate-400">{role}</p>
+
+              <p className="text-xs text-slate-400">
+                {role}
+              </p>
             </div>
           </div>
 
