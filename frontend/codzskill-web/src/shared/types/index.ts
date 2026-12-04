@@ -314,3 +314,11 @@ export interface UserDetailsResponse {
     isActive: boolean;
     isDeleted: boolean;
 }
+
+export interface RefreshTokenResponse
+{
+  userId:string,
+  token:string,
+  accessToken:string,
+  expiry:Date
+}

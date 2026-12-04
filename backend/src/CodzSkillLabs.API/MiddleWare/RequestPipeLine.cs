@@ -15,12 +15,7 @@ namespace CodzSkillLabs.API.MiddleWare
 
             app.MapCarter();
 
-            app.UseCors(options =>
-            {
-                options.SetIsOriginAllowed(_ => true).AllowAnyHeader().
-                AllowAnyMethod().
-                AllowAnyOrigin();
-            });
+            app.UseCors("AllowFrontend");
 
             app.UseHttpsRedirection();
 

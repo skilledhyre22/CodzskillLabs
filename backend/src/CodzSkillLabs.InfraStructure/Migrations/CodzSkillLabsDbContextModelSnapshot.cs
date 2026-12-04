@@ -199,6 +199,35 @@ namespace CodzSkillLabs.InfraStructure.Migrations
                     b.ToTable("Permissions");
                 });
 
+            modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.RefreshToken", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTime>("Expiry")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens");
+                });
+
             modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.Role", b =>
                 {
                     b.Property<Guid>("Id")
@@ -325,6 +354,36 @@ namespace CodzSkillLabs.InfraStructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.UserPermission", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("IsGranted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("PermissionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PermissionId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserPermissions");
+                });
+
             modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.UserRole", b =>
                 {
                     b.Property<Guid>("Id")
@@ -385,6 +444,17 @@ namespace CodzSkillLabs.InfraStructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.RefreshToken", b =>
+                {
+                    b.HasOne("CodzSkillLabs.Domain.Entitites.User", "User")
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.RolePermission", b =>
                 {
                     b.HasOne("CodzSkillLabs.Domain.Entitites.Permission", "Permission")
@@ -394,7 +464,7 @@ namespace CodzSkillLabs.InfraStructure.Migrations
                         .IsRequired();
 
                     b.HasOne("CodzSkillLabs.Domain.Entitites.Role", "Role")
-                        .WithMany()
+                        .WithMany("RolePermissions")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -411,6 +481,25 @@ namespace CodzSkillLabs.InfraStructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.UserPermission", b =>
+                {
+                    b.HasOne("CodzSkillLabs.Domain.Entitites.Permission", "Permission")
+                        .WithMany()
+                        .HasForeignKey("PermissionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CodzSkillLabs.Domain.Entitites.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Permission");
 
                     b.Navigation("User");
                 });
@@ -441,12 +530,16 @@ namespace CodzSkillLabs.InfraStructure.Migrations
 
             modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.Role", b =>
                 {
+                    b.Navigation("RolePermissions");
+
                     b.Navigation("UserRoles");
                 });
 
             modelBuilder.Entity("CodzSkillLabs.Domain.Entitites.User", b =>
                 {
                     b.Navigation("CreatedCourses");
+
+                    b.Navigation("RefreshTokens");
 
                     b.Navigation("UserRoles");
                 });

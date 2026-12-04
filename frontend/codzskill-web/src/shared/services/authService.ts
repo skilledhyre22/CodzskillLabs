@@ -1,5 +1,5 @@
 import { apiClient, authToken } from "../api/axiosInstance";
-import type {  GoogleLoginRequest, LoginRequest, LoginResponse, RemoveRoleRequest, SignUpRequest, SignUpResponse, UserProfileResponse, UserUpdateRequest } from "../types";
+import type {  GoogleLoginRequest, LoginRequest, LoginResponse, RefreshTokenResponse, RemoveRoleRequest, SignUpRequest, SignUpResponse, UserProfileResponse, UserUpdateRequest } from "../types";
 import type { Result } from "../utilis/result";
 
 export const signUp=async(model:SignUpRequest):Promise<Result<SignUpResponse>>=>{
@@ -31,4 +31,8 @@ export const getUserRole = () => {
 
   return payload.role;
 };
+
+export const refreshToken=async(token:string):Promise<Result<RefreshTokenResponse>>=>{
+  return (await apiClient.post<Result<RefreshTokenResponse>>("auth/refresh-token/"+ token)).data
+}
 

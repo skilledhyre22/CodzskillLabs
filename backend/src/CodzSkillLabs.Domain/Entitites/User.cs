@@ -28,6 +28,7 @@ namespace CodzSkillLabs.Domain.Entitites
         public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
         public ICollection<Course> CreatedCourses { get; set; } = new List<Course>();
+        public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
     }
 
 }

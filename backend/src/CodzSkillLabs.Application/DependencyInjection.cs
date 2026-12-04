@@ -19,7 +19,10 @@ namespace CodzSkillLabs.Application
             services.AddScoped<IRolePermissionService, RolePermissionService>();
             services.AddScoped<IUserPermissionService, UserPermissionService>();
             services.AddMediatR(cfg =>
-    cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
+            cfg.
+            RegisterServicesFromAssembly
+            (Assembly.GetExecutingAssembly()));
+            services.AddScoped<IRefreshTokenService,RefreshTokenService>();
             return services;
         }
     }

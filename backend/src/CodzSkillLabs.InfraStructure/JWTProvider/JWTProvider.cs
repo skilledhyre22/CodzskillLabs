@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 using CodzSkillLabs.Application.Interfaces.IJWTProvider;
 using CodzSkillLabs.Domain.Entitites;
@@ -51,5 +52,17 @@ namespace CodzSkillLabs.InfraStructure.JWTProvider
                 var token = tokenhandler.WriteToken(tokenDescriptor);
                 return token;
             }
+
+        public string GenerateRefreshToken()
+        {
+            var randomNumber = new byte[64];
+
+            using var randomGenerator = RandomNumberGenerator.Create();
+
+            randomGenerator.GetBytes(randomNumber);
+
+            return Convert.ToBase64String(randomNumber);
         }
+    }
+
     }

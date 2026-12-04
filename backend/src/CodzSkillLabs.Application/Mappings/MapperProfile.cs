@@ -6,6 +6,7 @@ using CodzSkillLabs.Application.DTOs.Auth;
 using CodzSkillLabs.Application.DTOs.Cohort;
 using CodzSkillLabs.Application.DTOs.Course;
 using CodzSkillLabs.Application.DTOs.Permission;
+using CodzSkillLabs.Application.DTOs.RefreshToken;
 using CodzSkillLabs.Application.DTOs.Role;
 using CodzSkillLabs.Application.DTOs.RolePermission;
 using CodzSkillLabs.Application.DTOs.Trainer;
@@ -91,6 +92,13 @@ namespace CodzSkillLabs.Application.Mappings
             CreateMap<UserPermissionRequest, UserPermission>().ReverseMap();
             CreateMap<UserPermissionResponse, UserPermission>().ReverseMap();
             CreateMap<UserPermissionUpdateRequest, UserPermission>().ReverseMap();
+        }
+    }
+    public class RefreshTokenProfile : Profile
+    {
+        public RefreshTokenProfile()
+        {
+            CreateMap<RefreshTokenResponse, RefreshToken>().ReverseMap();
         }
     }
 }

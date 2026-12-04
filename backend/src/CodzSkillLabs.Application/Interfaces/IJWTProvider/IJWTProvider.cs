@@ -8,5 +8,7 @@ namespace CodzSkillLabs.Application.Interfaces.IJWTProvider
     public interface IJWTProvider
     {
         string GenerateAuthToken(User user, List<string> roles);
+
+        public string GenerateRefreshToken();
     }
 }

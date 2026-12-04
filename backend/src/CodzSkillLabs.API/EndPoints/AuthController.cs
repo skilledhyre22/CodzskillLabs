@@ -1,4 +1,5 @@
 ﻿using CodzSkillLabs.Application.DTOs.Auth;
+using CodzSkillLabs.Application.DTOs.RefreshToken;
 using CodzSkillLabs.Application.Interfaces.IService;
 using CodzSkillLabs.Application.Utility;
 using Microsoft.AspNetCore.Authorization;
@@ -10,7 +11,7 @@ namespace CodzSkillLabs.API.EndPoints
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AuthController(IAuthService authService) : ControllerBase
+    public class AuthController(IAuthService authService,IRefreshTokenService refreshTokenService) : ControllerBase
     {
         [EnableRateLimiting("RegisterPolicy")]
         [HttpPost("sign-up")]
@@ -24,9 +25,55 @@ namespace CodzSkillLabs.API.EndPoints
         [HttpPost("login")]
         public async Task<Result<LoginResponse>> Login(LoginRequest model)
         {
-            return await authService.Login(model);
+            var result = await authService.Login(model);
+
+            if (result.IsSuccess && result.Data is not null)
+            {
+                Response.Cookies.Append("refreshToken",
+                    result.Data.RefreshToken,
+                    new CookieOptions
+                    {
+                        HttpOnly = true,
+                        Secure = true,
+                        SameSite = SameSiteMode.None,
+                        Expires = result.Data.RefreshTokenExpiry,
+                        Path = "/"
+                    });
+            }
+
+            return result;
         }
 
+
+        [HttpPost("refresh-token")]
+        public async Task<Result<RefreshTokenResponse>> RefreshToken()
+        {
+            var token = Request.Cookies["refreshToken"];
+
+            if (string.IsNullOrEmpty(token))
+            {
+                return Result<RefreshTokenResponse>.Failure(
+                    "Refresh token not found", 401);
+            }
+
+            var result = await refreshTokenService.RefreshToken(token);
+
+            if (result.IsSuccess && result.Data is not null)
+            {
+                Response.Cookies.Append("refreshToken",
+                    result.Data.Token,
+                    new CookieOptions
+                    {
+                        HttpOnly = true,
+                        Secure = true,
+                        SameSite = SameSiteMode.None,
+                        Expires = result.Data.Expiry,
+                        Path = "/"
+                    });
+            }
+
+            return result;
+        }
 
         [HttpPost("google-login")]
         public async Task<Result<LoginResponse>> GoogleLoginAsync(GoogleLoginRequest model)

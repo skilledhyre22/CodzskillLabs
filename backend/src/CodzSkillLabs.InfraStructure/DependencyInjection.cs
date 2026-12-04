@@ -39,6 +39,7 @@ namespace CodzSkillLabs.InfraStructure
             services.AddScoped<IUserPermissionRepository, UserPermissionRepository>();
             services.AddScoped<IPermissionRepository, PermissionRepository>();
             services.AddScoped<IRolePermissionRepository, RolePermissionRepository>();
+            services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
             return services;
         }
     }

@@ -17,7 +17,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace CodzSkillLabs.Application.Services
 {
-    public class AuthService(IAuthRepository authRepository, IMapper mapper, IUnitOfWork unitOfWork, IAppEncryption appEncryption, IRoleRepository roleRepository, IUserRoleRepository userRoleRepository, IJWTProvider jWTProvider, IHttpContextService httpContextService, IConfiguration configuration, ICandidateRepository candidateRepository) : IAuthService
+    public class AuthService(IAuthRepository authRepository, IMapper mapper, IUnitOfWork unitOfWork, IAppEncryption appEncryption, IRoleRepository roleRepository, IUserRoleRepository userRoleRepository, IJWTProvider jWTProvider, IHttpContextService httpContextService, IConfiguration configuration, ICandidateRepository candidateRepository,IRefreshTokenRepository refreshTokenRepository) : IAuthService
     {
         public async Task<Result<bool>> AssignRole(AssignRoleRequest model)
         {
@@ -299,12 +299,26 @@ namespace CodzSkillLabs.Application.Services
             }
 
             var roles = await authRepository.GetRoles(user.Id);
+
+            
+            var refreshToken = new RefreshToken
+            {
+                UserId = user.Id,
+                Token = jWTProvider.GenerateRefreshToken(),
+                Expiry = DateTime.UtcNow.AddDays(7)
+            };
+           
+            await refreshTokenRepository.AddAsync(refreshToken);
+            await unitOfWork.SaveChangesAsync();
+
             var loginResponse = new LoginResponse
             {
                 Email = user.Email,
                 UserId = user.Id,
                 Roles = roles,
-                Token = jWTProvider.GenerateAuthToken(user, roles)
+                Token = jWTProvider.GenerateAuthToken(user, roles),
+                RefreshToken = refreshToken.Token,
+                RefreshTokenExpiry = refreshToken.Expiry
             };
             return Result<LoginResponse>.Success(loginResponse, "Logged In Successfully", 200);
         }

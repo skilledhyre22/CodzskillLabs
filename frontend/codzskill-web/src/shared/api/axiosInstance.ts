@@ -4,7 +4,8 @@ import { toast } from "react-toastify"
 export const BASE_URL="http://localhost:5170/api/"
 
 export const apiClient=axios.create({
-  baseURL:BASE_URL
+  baseURL:BASE_URL,
+  withCredentials:true
 })
 
 export const authToken="CodzSkillLabs_Auth_Token"

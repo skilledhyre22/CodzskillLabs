@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿
+using System.Text;
 using System.Threading.RateLimiting;
 using Carter;
 using CodzSkillLabs.API.Authorization;
@@ -13,18 +14,35 @@ namespace CodzSkillLabs.API
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddApiService(this IServiceCollection services,IConfiguration configuration)
+        public static IServiceCollection AddApiService(
+            this IServiceCollection services,
+            IConfiguration configuration)
         {
-           services.AddCarter();
-            services.AddCors();
+            services.AddCarter();
+
+            // CORS
+            services.AddCors(options =>
+            {
+                options.AddPolicy("AllowFrontend", policy =>
+                {
+                    policy
+                        .WithOrigins("http://localhost:5173")
+                        .AllowAnyHeader()
+                        .AllowAnyMethod()
+                        .AllowCredentials();
+                });
+            });
+
             services.AddControllers();
-            services.AddScoped<IAuthorizationHandler,PermissionAuthorizationHandler>();
-            services.AddAuthorization();
+
+            services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
+
             services.AddExceptionHandler<GlobalExceptionMiddleware>();
             services.AddProblemDetails();
+
+            // Rate Limiting
             services.AddRateLimiter(options =>
             {
-                
                 options.AddPolicy("RegisterPolicy", httpContext =>
                     RateLimitPartition.GetFixedWindowLimiter(
                         partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
@@ -36,19 +54,17 @@ namespace CodzSkillLabs.API
                             AutoReplenishment = true
                         }));
 
-                
                 options.AddPolicy("LoginPolicy", httpContext =>
                     RateLimitPartition.GetFixedWindowLimiter(
                         partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                         factory: _ => new FixedWindowRateLimiterOptions
                         {
                             PermitLimit = 3,
-                            Window = TimeSpan.FromMinutes(2),
+                            Window = TimeSpan.FromDays(2),
                             QueueLimit = 0,
                             AutoReplenishment = true
                         }));
 
-                
                 options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
                 options.OnRejected = async (context, cancellationToken) =>
@@ -66,8 +82,12 @@ namespace CodzSkillLabs.API
             });
 
             services.AddOpenApi();
-           services.AddHttpContextAccessor();
-           services.AddPersistanceService(configuration).AddApplicationService();
+            services.AddHttpContextAccessor();
+
+            services.AddPersistanceService(configuration)
+                    .AddApplicationService();
+
+            // Authentication
             services.AddAuthentication(options =>
             {
                 options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -77,21 +97,23 @@ namespace CodzSkillLabs.API
 
             }).AddJwtBearer(options =>
             {
-                options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+                options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateAudience = true,
                     ValidAudience = configuration["JWT:Audience"],
-                    ValidateIssuer= true,
+                    ValidateIssuer = true,
                     ValidIssuer = configuration["JWT:Issuer"],
-                    ValidateIssuerSigningKey=true,
+                    ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(
-                    Encoding.UTF8.GetBytes(configuration["JWT:Key"]!)),
+                        Encoding.UTF8.GetBytes(configuration["JWT:Key"]!))
                 };
             }).AddGoogle(options =>
             {
                 options.ClientId = configuration["GoogleAuth:ClientId"]!;
                 options.ClientSecret = configuration["GoogleAuth:ClientSecret"]!;
             });
+
+            // Authorization
             services.AddAuthorization(options =>
             {
                 options.AddPolicy("Course.Create", policy =>
@@ -100,7 +122,7 @@ namespace CodzSkillLabs.API
                         new PermissionRequirement("Course.Create"));
                 });
             });
-            
+
             return services;
         }
     }
