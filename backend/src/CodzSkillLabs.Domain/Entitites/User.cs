@@ -25,6 +25,9 @@ namespace CodzSkillLabs.Domain.Entitites
         public bool IsDeleted { get; set; } = false;
 
         public string? GoogleId { get; set; } = string.Empty;
+        public int? ConfirmationCode { get; set; }
+        public DateTime? ConfirmationCodeExpiry { get; set; }
+        public int OtpAttempts { get; set; } = 0;
         public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
         public ICollection<Course> CreatedCourses { get; set; } = new List<Course>();

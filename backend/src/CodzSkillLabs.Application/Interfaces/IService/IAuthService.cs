@@ -12,6 +12,9 @@ namespace CodzSkillLabs.Application.Interfaces.IService
 
         Task<Result<LoginResponse>> Login(LoginRequest model);
 
+        Task<Result<ForgotPasswordResponse>> ForgotPassword(ForgotPasswordRequest model);
+        Task<Result<ResetPasswordResponse>> ResetPassword(ResetPasswordRequest model);
+
         Task<Result<UserProfileResponse>> GetMyProfile();
 
         Task<Result<UserProfileResponse>> UpdateProfile(UserUpdateRequest model);

@@ -1,5 +1,5 @@
 import { apiClient, authToken } from "../api/axiosInstance";
-import type {  GoogleLoginRequest, LoginRequest, LoginResponse, RefreshTokenResponse, RemoveRoleRequest, SignUpRequest, SignUpResponse, UserProfileResponse, UserUpdateRequest } from "../types";
+import type {  ForgotPasswordRequest, ForgotPasswordResponse, GoogleLoginRequest, LoginRequest, LoginResponse, RefreshTokenResponse,ResetPasswordRequest, ResetPasswordResponse, SignUpRequest, SignUpResponse, UserProfileResponse, UserUpdateRequest } from "../types";
 import type { Result } from "../utilis/result";
 
 export const signUp=async(model:SignUpRequest):Promise<Result<SignUpResponse>>=>{
@@ -35,4 +35,21 @@ export const getUserRole = () => {
 export const refreshToken=async(token:string):Promise<Result<RefreshTokenResponse>>=>{
   return (await apiClient.post<Result<RefreshTokenResponse>>("auth/refresh-token/"+ token)).data
 }
+export const forgotPassword = async (
+  model: ForgotPasswordRequest
+): Promise<Result<ForgotPasswordResponse>> => {
+  return (await apiClient.post<Result<ForgotPasswordResponse>>(
+    "auth/forgot-password",
+    model
+  )).data;
+};
 
+
+export const resetPassword = async (
+  model: ResetPasswordRequest
+): Promise<Result<ResetPasswordResponse>> => {
+  return (await apiClient.post<Result<ResetPasswordResponse>>(
+    "auth/reset-password",
+    model
+  )).data;
+};

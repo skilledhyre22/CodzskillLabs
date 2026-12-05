@@ -3,10 +3,13 @@ using CodzSkillLabs.Application.Interfaces;
 using CodzSkillLabs.Application.Interfaces.IAppEncryption;
 using CodzSkillLabs.Application.Interfaces.IJWTProvider;
 using CodzSkillLabs.Application.Interfaces.IRepository;
+using CodzSkillLabs.Application.Interfaces.IService.Settings;
 using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
+using CodzSkillLabs.Application.Interfaces.TemplateRenderer;
 using CodzSkillLabs.InfraStructure.Data;
 using CodzSkillLabs.InfraStructure.Identity;
 using CodzSkillLabs.InfraStructure.Repositories;
+using CodzSkillLabs.InfraStructure.TemplateRenderer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -40,6 +43,8 @@ namespace CodzSkillLabs.InfraStructure
             services.AddScoped<IPermissionRepository, PermissionRepository>();
             services.AddScoped<IRolePermissionRepository, RolePermissionRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+            services.AddScoped<IEmailService,EmailService.EmailService>();
+            services.AddScoped<IEmailTemplateRenderer, EmailTemplateRenderer>();
             return services;
         }
     }

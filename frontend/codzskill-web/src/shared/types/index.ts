@@ -322,3 +322,23 @@ export interface RefreshTokenResponse
   accessToken:string,
   expiry:Date
 }
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface ForgotPasswordResponse {
+  email: string;
+  expiryTime: string;
+}
+
+export interface ResetPasswordRequest {
+  email: string;
+  confirmationCode: number;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+export interface ResetPasswordResponse {
+  email: string;
+}

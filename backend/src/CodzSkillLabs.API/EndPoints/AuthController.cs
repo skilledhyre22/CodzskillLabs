@@ -110,5 +110,16 @@ namespace CodzSkillLabs.API.EndPoints
             return await authService.RemoveRole(model);
         }
 
+        [HttpPost("forgot-password")]
+        public async Task<Result<ForgotPasswordResponse>> ForgotPassword(ForgotPasswordRequest model)
+        {
+            return await authService.ForgotPassword(model);
+        }
+
+        [HttpPost("reset-password")]
+        public async Task<Result<ResetPasswordResponse>> ResetPassword(ResetPasswordRequest model)
+        {
+            return await authService.ResetPassword(model);
+        }
     }
 }

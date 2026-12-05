@@ -5,6 +5,7 @@ using Carter;
 using CodzSkillLabs.API.Authorization;
 using CodzSkillLabs.API.MiddleWare;
 using CodzSkillLabs.Application;
+using CodzSkillLabs.Application.Interfaces.IService.Settings;
 using CodzSkillLabs.InfraStructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -19,6 +20,9 @@ namespace CodzSkillLabs.API
             IConfiguration configuration)
         {
             services.AddCarter();
+
+            services.Configure<EmailSettings>(
+     configuration.GetSection("EmailSettings"));
 
             // CORS
             services.AddCors(options =>
@@ -60,7 +64,7 @@ namespace CodzSkillLabs.API
                         factory: _ => new FixedWindowRateLimiterOptions
                         {
                             PermitLimit = 3,
-                            Window = TimeSpan.FromDays(2),
+                            Window = TimeSpan.FromSeconds(2),
                             QueueLimit = 0,
                             AutoReplenishment = true
                         }));

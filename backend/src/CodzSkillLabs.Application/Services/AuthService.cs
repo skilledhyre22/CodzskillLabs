@@ -1,14 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 using AutoMapper;
+using CodzSkillLabs.Application.Common.StaticContent;
 using CodzSkillLabs.Application.DTOs.Auth;
 using CodzSkillLabs.Application.Identity;
 using CodzSkillLabs.Application.Interfaces.IAppEncryption;
 using CodzSkillLabs.Application.Interfaces.IJWTProvider;
 using CodzSkillLabs.Application.Interfaces.IRepository;
 using CodzSkillLabs.Application.Interfaces.IService;
+using CodzSkillLabs.Application.Interfaces.IService.Settings;
 using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
+using CodzSkillLabs.Application.Interfaces.TemplateRenderer;
 using CodzSkillLabs.Application.Utility;
 using CodzSkillLabs.Domain.Entitites;
 using Google.Apis.Auth;
@@ -17,7 +21,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace CodzSkillLabs.Application.Services
 {
-    public class AuthService(IAuthRepository authRepository, IMapper mapper, IUnitOfWork unitOfWork, IAppEncryption appEncryption, IRoleRepository roleRepository, IUserRoleRepository userRoleRepository, IJWTProvider jWTProvider, IHttpContextService httpContextService, IConfiguration configuration, ICandidateRepository candidateRepository,IRefreshTokenRepository refreshTokenRepository) : IAuthService
+    public class AuthService(IAuthRepository authRepository, IMapper mapper, IUnitOfWork unitOfWork, IAppEncryption appEncryption, IRoleRepository roleRepository, IUserRoleRepository userRoleRepository, IJWTProvider jWTProvider, IHttpContextService httpContextService, IConfiguration configuration, ICandidateRepository candidateRepository,IRefreshTokenRepository refreshTokenRepository,IEmailTemplateRenderer emailTemplateRenderer,IEmailService emailService) : IAuthService
     {
         public async Task<Result<bool>> AssignRole(AssignRoleRequest model)
         {
@@ -390,12 +394,21 @@ namespace CodzSkillLabs.Application.Services
             };
             await candidateRepository.AddAsync(candiate);
             var returnVal = await unitOfWork.SaveChangesAsync();
-            
-           if(returnVal > 0)
+
+            if (returnVal > 0)
             {
                 transaction.Commit();
+                var emailBody = await emailTemplateRenderer.GetEmailTemplateAsync(EmailTemplateNames.Welcome);
+                emailBody = emailBody.Replace(EmailMessages.WelcomeEmailContent.Name, User.FirstName + " " + User.LastName);
+                emailBody = emailBody.Replace(EmailMessages.WelcomeEmailContent.Email, User.Email);
+                await emailService.SendEmailAsync(new EmailRequest
+                {
+                    To=User.Email,
+                    Body=emailBody,
+                    Subject=EmailMessages.WelcomeEmailContent.Subject
+                });
                 var response = mapper.Map<SignUpResponse>(User);
-                return Result<SignUpResponse>.Success(response, "Signed Up Successfully", 200);
+                return Result<SignUpResponse>.Success(response, "Signed Up Successfully Check email for confirmation", 200);
             }
             transaction.Rollback();
             return Result<SignUpResponse>.Failure("Their is an problem try again later",500);
@@ -554,6 +567,125 @@ namespace CodzSkillLabs.Application.Services
                 return Result<bool>.Success(true, $"{role.Name} role removed successfully", 200);
 
             return Result<bool>.Failure("Role removal failed", 400);
+        }
+
+        public async Task<Result<ForgotPasswordResponse>> ForgotPassword(ForgotPasswordRequest model)
+        {
+            var user = await authRepository.FirstOrDefaultAsync(
+                x => x.Email == model.Email);
+
+            if (user is null)
+            {
+                return Result<ForgotPasswordResponse>.Failure(
+                    "Email not found", 404);
+            }
+
+            
+            var otp = RandomNumberGenerator.GetInt32(100000, 1000000);
+
+           
+            user.ConfirmationCode = otp;
+            user.ConfirmationCodeExpiry = DateTime.UtcNow.AddMinutes(5);
+            user.OtpAttempts = 0;
+
+            await unitOfWork.SaveChangesAsync();
+
+            
+            var emailBody = await emailTemplateRenderer.GetEmailTemplateAsync(
+                EmailTemplateNames.ForgotPassword);
+
+           
+            emailBody = emailBody.Replace(
+                EmailMessages.ForgotPasswordEmailContent.Name,
+                user.FirstName + " " + user.LastName);
+
+            emailBody = emailBody.Replace(
+                EmailMessages.ForgotPasswordEmailContent.Otp,
+                otp.ToString());
+
+           
+            await emailService.SendEmailAsync(new EmailRequest
+            {
+                To = user.Email,
+                Body = emailBody,
+                Subject = EmailMessages.ForgotPasswordEmailContent.Subject
+            });
+
+            var response = new ForgotPasswordResponse
+            {
+                Email = user.Email,
+                ExpiryTime = user.ConfirmationCodeExpiry.Value
+            };
+
+            return Result<ForgotPasswordResponse>.Success(
+                response, "OTP sent successfully", 200);
+        }
+
+        public async Task<Result<ResetPasswordResponse>> ResetPassword(ResetPasswordRequest model)
+        {
+            var user = await authRepository.FirstOrDefaultAsync(
+                x => x.Email == model.Email);
+
+            if (user is null)
+                return Result<ResetPasswordResponse>.Failure("Invalid request", 400);
+
+            if (user.OtpAttempts >=2)
+                return Result<ResetPasswordResponse>.Failure(
+                    "Maximum OTP attempts exceeded. Request a new OTP.", 400);
+
+            if (user.ConfirmationCodeExpiry is null ||
+                user.ConfirmationCodeExpiry <= DateTime.UtcNow)
+                return Result<ResetPasswordResponse>.Failure(
+                    "OTP has expired. Request a new OTP.", 400);
+
+            if (user.ConfirmationCode != model.ConfirmationCode)
+            {
+                user.OtpAttempts++;
+                await unitOfWork.SaveChangesAsync();
+
+                return Result<ResetPasswordResponse>.Failure("Invalid OTP", 400);
+            }
+
+            if (model.NewPassword != model.ConfirmPassword)
+                return Result<ResetPasswordResponse>.Failure(
+                    "Password and Confirm Password do not match", 400);
+
+            user.Salt = appEncryption.GenerateSalt();
+
+            user.PasswordHash = appEncryption.HashPassword(
+                model.NewPassword, user.Salt);
+
+            user.ConfirmationCode = null;
+            user.ConfirmationCodeExpiry = null;
+            user.OtpAttempts = 0;
+
+            var result = await unitOfWork.SaveChangesAsync();
+
+            if (result <= 0)
+                return Result<ResetPasswordResponse>.Failure(
+                    "Password could not be updated", 500);
+
+            var emailBody = await emailTemplateRenderer.GetEmailTemplateAsync(
+                EmailTemplateNames.PasswordChanged);
+
+            emailBody = emailBody.Replace(
+                EmailMessages.PasswordChangedEmailContent.Name,
+                user.FirstName + " " + user.LastName);
+
+            await emailService.SendEmailAsync(new EmailRequest
+            {
+                To = user.Email,
+                Subject = EmailMessages.PasswordChangedEmailContent.Subject,
+                Body = emailBody
+            });
+
+            var response = new ResetPasswordResponse
+            {
+                Email = user.Email
+            };
+
+            return Result<ResetPasswordResponse>.Success(
+                response, "Password reset successfully", 200);
         }
     }
 }
