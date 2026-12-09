@@ -27,6 +27,7 @@ namespace CodzSkillLabs.InfraStructure.Data
         public DbSet<RolePermission> RolePermissions { get; set; }
         public DbSet<UserPermission> UserPermissions { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
+        public DbSet<AppFile> AppFiles { get; set; }
 
     }
 }

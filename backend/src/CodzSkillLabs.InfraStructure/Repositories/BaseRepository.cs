@@ -20,6 +20,11 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             await context.Set<T>().AddAsync(model);
         }
 
+        public async Task DeleteAsync(T model)
+        {
+            await Task.Run(()=>context.Set<T>().Remove(model));
+        }
+
         public async Task<T> FirstOrDefaultAsync(Expression<Func<T, bool>> expression)
         {
             return (await context.Set<T>().FirstOrDefaultAsync(expression))!;

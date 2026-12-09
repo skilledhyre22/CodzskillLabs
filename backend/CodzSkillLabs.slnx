@@ -5,4 +5,7 @@
     <Project Path="src/CodzSkillLabs.Domain/CodzSkillLabs.Domain.csproj" Id="179a439c-7f07-4e94-87a5-08bea31cc4f5" />
     <Project Path="src/CodzSkillLabs.InfraStructure/CodzSkillLabs.InfraStructure.csproj" Id="eb604ca4-a7da-42c5-9b21-1010a200bbe0" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="../tests/UnitTests/CodzSkillLabs.UnitTests/CodzSkillLabs.UnitTests.csproj" Id="7f758313-e48b-4287-9d36-c0c6f3797d20" />
+  </Folder>
 </Solution>

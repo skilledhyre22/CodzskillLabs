@@ -31,8 +31,6 @@ namespace CodzSkillLabs.InfraStructure.Repositories
                     LEFT JOIN Roles R ON UR.RoleId = R.Id
                 ";
             return await QueryAsync<TrainerResponse>(query);
-
-
         }
 
         public async Task<TrainerResponse> GetTrainerById(Guid id)

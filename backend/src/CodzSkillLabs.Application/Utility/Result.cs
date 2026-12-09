@@ -83,6 +83,7 @@ namespace CodzSkillLabs.Application.Utility
             return new Result<T>(details);
         }
 
+
         public static Result<T> Failure(string message, int statusCode)
         {
             var details = new ProblemDetails
@@ -91,8 +92,13 @@ namespace CodzSkillLabs.Application.Utility
                 Status = statusCode
             };
 
-            return new Result<T>(details);
+            return new Result<T>
+            {
+                ProblemDetails = details,
+                StatusCode = statusCode
+            };
         }
+
 
     }
 }

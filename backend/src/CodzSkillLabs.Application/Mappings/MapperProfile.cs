@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
+using CodzSkillLabs.Application.DTOs.AppFile;
 using CodzSkillLabs.Application.DTOs.Auth;
 using CodzSkillLabs.Application.DTOs.Cohort;
 using CodzSkillLabs.Application.DTOs.Course;
@@ -99,6 +100,14 @@ namespace CodzSkillLabs.Application.Mappings
         public RefreshTokenProfile()
         {
             CreateMap<RefreshTokenResponse, RefreshToken>().ReverseMap();
+        }
+    }
+
+    public class AppFile : Profile
+    {
+        public AppFile()
+        {
+            CreateMap<AppFileResponse, AppFile>().ReverseMap();
         }
     }
 }

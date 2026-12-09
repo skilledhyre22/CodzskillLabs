@@ -23,6 +23,7 @@ namespace CodzSkillLabs.Application
             RegisterServicesFromAssembly
             (Assembly.GetExecutingAssembly()));
             services.AddScoped<IRefreshTokenService,RefreshTokenService>();
+            services.AddScoped<IAppFileService,AppFileService>();
             return services;
         }
     }

@@ -28,6 +28,12 @@ namespace CodzSkillLabs.Domain.Enums
         Completed = 4,
         Cancelled = 5
     }
+    public enum AppModule : byte
+    {
+       Trainer=1,
+       Course=2,
+       Interviewer=3
+    }
 
 
 

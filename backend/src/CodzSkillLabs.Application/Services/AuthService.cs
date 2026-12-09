@@ -32,7 +32,7 @@ namespace CodzSkillLabs.Application.Services
 
             if (user is null)
                 return Result<bool>.Failure("User not found", 404);
-
+            
             if (user.IsDeleted)
                 return Result<bool>.Failure("Deleted user cannot be assigned a role", 400);
 

@@ -4,8 +4,11 @@ using CodzSkillLabs.Application.Interfaces.IAppEncryption;
 using CodzSkillLabs.Application.Interfaces.IJWTProvider;
 using CodzSkillLabs.Application.Interfaces.IRepository;
 using CodzSkillLabs.Application.Interfaces.IService.Settings;
+using CodzSkillLabs.Application.Interfaces.IStorageService;
+using CodzSkillLabs.Application.Interfaces.IStorageService.Settings;
 using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
 using CodzSkillLabs.Application.Interfaces.TemplateRenderer;
+using CodzSkillLabs.Infrastructure.StorageService;
 using CodzSkillLabs.InfraStructure.Data;
 using CodzSkillLabs.InfraStructure.Identity;
 using CodzSkillLabs.InfraStructure.Repositories;
@@ -45,6 +48,9 @@ namespace CodzSkillLabs.InfraStructure
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
             services.AddScoped<IEmailService,EmailService.EmailService>();
             services.AddScoped<IEmailTemplateRenderer, EmailTemplateRenderer>();
+            services.AddScoped<IStorageService, ImageKitStorageService>();
+            services.AddScoped<IAppFileRepository, AppFileRepository>();
+            services.Configure<ImageKItSettings>(configuration.GetSection("ImageKitSettings"));
             return services;
         }
     }
