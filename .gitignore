@@ -47,3 +47,5 @@ desktop.ini
 *.bak
 *.swp
 *.temp
+backend/src/CodzSkillLabs.API/appsettings.json
+backend/src/CodzSkillLabs.API/appsettings.json
