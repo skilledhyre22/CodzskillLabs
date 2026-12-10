@@ -19,6 +19,9 @@ export const updateTrainer=async(model:TrainerUpdateRequest):Promise<Result<Trai
     return (await apiClient.put("trainer/update-trainer",model))?.data;
 }
 
+export const getMyProfile=async():Promise<Result<TrainerResponse>>=>{
+    return (await apiClient.get<Result<TrainerResponse>>("trainer/trainer-profile"))?.data
+}
 
 
 

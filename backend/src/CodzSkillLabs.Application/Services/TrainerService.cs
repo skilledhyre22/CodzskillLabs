@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
 using CodzSkillLabs.Application.DTOs.Trainer;
+using CodzSkillLabs.Application.Identity;
 using CodzSkillLabs.Application.Interfaces.IAppEncryption;
 using CodzSkillLabs.Application.Interfaces.IRepository;
 using CodzSkillLabs.Application.Interfaces.IService;
@@ -15,7 +16,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace CodzSkillLabs.Application.Services
 {
-    public class TrainerService(IAuthRepository authRepository,IMapper mapper,ITrainerRepository trainerRepository,IUnitOfWork unitOfWork,IAppEncryption appEncryption,IRoleRepository roleRepository,IUserRoleRepository userRoleRepository) : ITrainerService
+    public class TrainerService(IAuthRepository authRepository,IMapper mapper,ITrainerRepository trainerRepository,IUnitOfWork unitOfWork,IAppEncryption appEncryption,IRoleRepository roleRepository,IUserRoleRepository userRoleRepository,IHttpContextService httpContextService) : ITrainerService
     {
         public async Task<Result<TrainerResponse>> AddTrainer(TrainerRequest model)
         {
@@ -111,6 +112,26 @@ namespace CodzSkillLabs.Application.Services
             }
             return Result<IEnumerable<TrainerResponse>>.Failure("No trainer found", 400);
 
+        }
+
+        public async Task<Result<TrainerResponse>> GetMyProfile()
+        {
+            var userId = httpContextService.GetUserId();
+
+            if (userId == Guid.Empty)
+                return Result<TrainerResponse>.Failure(
+                    "Unauthorized user.", 401);
+
+            var profile = await trainerRepository.GetMyProfile(userId);
+
+            if (profile == null)
+                return Result<TrainerResponse>.Failure(
+                    "Trainer profile not found.", 404);
+
+            return Result<TrainerResponse>.Success(
+                profile,
+                "Profile fetched successfully.",
+                200);
         }
 
         public async Task<Result<TrainerResponse>> GetTrainerById(Guid id)

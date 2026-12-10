@@ -21,3 +21,10 @@ export enum CohortStatus
         Completed = 4,
         Cancelled = 5
     }
+
+    export enum AppModule
+    {
+        Trainer=1,
+        Course=2,
+        Interviewer=3
+    }

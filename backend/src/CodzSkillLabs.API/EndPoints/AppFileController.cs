@@ -32,7 +32,7 @@ namespace CodzSkillLabs.API.EndPoints
         }
 
         [HttpDelete("delete-file")]
-        public async Task<Result<bool>> DeleteFile([FromForm]Guid entityId,[FromForm] AppModule appModule)
+        public async Task<Result<bool>> DeleteFile([FromQuery]Guid entityId,[FromQuery] AppModule appModule)
         {
             return await appFileService.DeleteFile(entityId, appModule);
 

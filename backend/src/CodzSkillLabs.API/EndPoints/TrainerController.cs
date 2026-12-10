@@ -38,5 +38,12 @@ namespace CodzSkillLabs.API.EndPoints
             return await trainerService.UpdateTrainer(model);
         }
 
+        [Authorize]
+        [HttpGet("trainer-profile")]
+        public async Task<Result<TrainerResponse>> GetMyProfile()
+        {
+            return await trainerService.GetMyProfile();
+        }
+
     }
 }

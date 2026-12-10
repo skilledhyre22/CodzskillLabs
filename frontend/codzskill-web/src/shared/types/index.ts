@@ -1,4 +1,4 @@
-import type { CohortStatus, CourseCategory, CourseStatus } from "../enums/Enums"
+import type { AppModule, CohortStatus, CourseCategory, CourseStatus } from "../enums/Enums"
 
 export interface SignUpRequest
 {
@@ -133,7 +133,8 @@ export interface TrainerResponse
   primarySkill:string,
   yearsOfExperience:number,
   role:string,
-  createdAt:Date
+  createdAt:Date,
+  filePath?:string
 }
 
 
@@ -341,4 +342,15 @@ export interface ResetPasswordRequest {
 
 export interface ResetPasswordResponse {
   email: string;
+}
+
+export interface AppFileResponse
+{
+  id:string,
+  entityid:string,
+  fileType:string,
+  fileId:string,
+  filePath:string,
+  fileName:string,
+  appModule:AppModule
 }

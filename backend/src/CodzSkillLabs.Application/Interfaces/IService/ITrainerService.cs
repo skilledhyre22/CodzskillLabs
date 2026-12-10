@@ -11,6 +11,7 @@ namespace CodzSkillLabs.Application.Interfaces.IService
         Task<Result<TrainerResponse>> AddTrainer(TrainerRequest model);
         Task<Result<TrainerResponse>> GetTrainerById(Guid id);
 
+        Task<Result<TrainerResponse>> GetMyProfile();
         Task<Result<TrainerResponse>> UpdateTrainer(TrainerUpdateRequest model);
         Task<Result<IEnumerable<TrainerResponse>>> GetAllTrainers();
 

@@ -22,6 +22,8 @@ namespace CodzSkillLabs.Application.DTOs.Trainer
         public string Role { get; set; } = string.Empty;
 
         public DateTimeOffset CreatedAt { get; set; }
+
+        public string? FilePath { get; set; }
     }
 
 }

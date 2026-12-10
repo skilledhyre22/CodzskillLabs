@@ -11,6 +11,8 @@ namespace CodzSkillLabs.Application.Interfaces.IRepository
         Task<IEnumerable<TrainerResponse>> GetAllTrainers();
 
         Task<TrainerResponse> GetTrainerById(Guid id);
-        
+
+        Task<TrainerResponse> GetMyProfile(Guid userId);
+
     }
 }
