@@ -85,6 +85,11 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             return;
         }
 
+        public async Task AddRangeAsync(IEnumerable<T> entities)
+        {
+            await context.AddRangeAsync(entities);
+        }
+
         #endregion
     }
 }

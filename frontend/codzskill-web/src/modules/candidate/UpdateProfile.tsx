@@ -48,7 +48,7 @@ const UpdateProfile = () => {
         navigate("/candidate-profile");
       } else {
         toast.error(
-          response.problemDetails?.title || "Profile update failed."
+          response.problemDetails?.title
         );
       }  
       }

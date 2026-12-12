@@ -25,6 +25,6 @@ export enum CohortStatus
     export enum AppModule
     {
         Trainer=1,
-        Course=2,
+        Candidate=2,
         Interviewer=3
     }

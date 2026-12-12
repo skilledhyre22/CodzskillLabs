@@ -12,6 +12,7 @@ namespace CodzSkillLabs.Application.Interfaces.IRepository
         #region async methods
         Task AddAsync(T model);
 
+        Task AddRangeAsync(IEnumerable<T> entities);
         Task DeleteAsync(T model);
 
         Task DeleteByIdAsync(Guid id);

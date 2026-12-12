@@ -31,7 +31,7 @@ namespace CodzSkillLabs.Domain.Enums
     public enum AppModule : byte
     {
        Trainer=1,
-       Course=2,
+       Candidate=2,
        Interviewer=3
     }
 

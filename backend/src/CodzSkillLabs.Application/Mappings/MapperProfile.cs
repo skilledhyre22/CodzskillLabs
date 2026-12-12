@@ -4,6 +4,7 @@ using System.Text;
 using AutoMapper;
 using CodzSkillLabs.Application.DTOs.AppFile;
 using CodzSkillLabs.Application.DTOs.Auth;
+using CodzSkillLabs.Application.DTOs.Candidate;
 using CodzSkillLabs.Application.DTOs.Cohort;
 using CodzSkillLabs.Application.DTOs.Course;
 using CodzSkillLabs.Application.DTOs.Permission;
@@ -108,6 +109,14 @@ namespace CodzSkillLabs.Application.Mappings
         public AppFile()
         {
             CreateMap<AppFileResponse, AppFile>().ReverseMap();
+        }
+    }
+
+    public class CandidateProfile : Profile
+    {
+        public CandidateProfile()
+        {
+            CreateMap<CandidateResponse, Candidate>().ReverseMap();
         }
     }
 }

@@ -13,5 +13,7 @@ namespace CodzSkillLabs.Application.Interfaces.IService
         Task<Result<AppFileResponse>> AddFile(IFormFile file, Guid entityId, AppModule appModule);
         Task<Result<AppFileResponse>> UpdateFile(IFormFile file,Guid entityId,AppModule appModule);
         Task<Result<bool>> DeleteFile(Guid entityId, AppModule appModule);
+
+        Task<Result<List<AppFileResponse>>> AddMultipleFiles(IFormFileCollection files,Guid entityId, AppModule appModule);
     }
 }

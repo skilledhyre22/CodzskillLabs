@@ -40,6 +40,7 @@ import GetAllUserPermissions from "./pages/userPermission/GetAllUserPermissions"
 import ForgotPasswordPage from "./modules/auth/ForgotPassword";
 import ResetPasswordPage from "./modules/auth/ResetPassword";
 import GetTrainerProfile from "./pages/trainer/GetTrainerProfile";
+import GetCandidateProfile from "./pages/candidate/GetCandidateProfile";
 
 
 // // import { AuthProvider } from './app/providers/AuthProvider';
@@ -116,6 +117,9 @@ export const App: React.FC = () => {
             <Route path="/create-user-permission" element={<CreateUserPermission/>}></Route>
             <Route path="/update-user-permission/:id" element={<UpdateUserPermission/>}></Route>
             <Route path="/get-user-permission" element={<GetAllUserPermissions/>}></Route>
+            <Route path="/candidate-profile" element={<GetCandidateProfile/>}></Route>
+            
+
            </Routes>
           </BrowserRouter>
           </> 

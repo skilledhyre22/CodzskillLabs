@@ -77,4 +77,32 @@ public class ImageKitStorageService : IStorageService
             FileUrl = response.Url!
         };
     }
+
+    public async Task<List<StorageUploadResponse>> UploadMultipleFilesAsync(
+    IFormFileCollection files)
+    {
+        var uploadedFiles = new List<StorageUploadResponse>();
+
+        foreach (var file in files)
+        {
+            using var stream = file.OpenReadStream();
+
+            var parameters = new FileUploadParams
+            {
+                File = stream,
+                FileName = file.FileName
+            };
+
+            var response = await _imageKitClient.Files.Upload(parameters);
+
+            uploadedFiles.Add(new StorageUploadResponse
+            {
+                FileId = response.FileID!,
+                FileName = response.Name!,
+                FileUrl = response.Url!
+            });
+        }
+
+        return uploadedFiles;
+    }
 }

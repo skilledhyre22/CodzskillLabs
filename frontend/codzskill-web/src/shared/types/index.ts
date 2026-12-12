@@ -354,3 +354,13 @@ export interface AppFileResponse
   fileName:string,
   appModule:AppModule
 }
+
+export interface CandidateResponse
+{
+  id:string,
+  userId:string,
+  fullName:string,
+  email:string,
+  createdAt:Date,
+  filePath?:string
+}

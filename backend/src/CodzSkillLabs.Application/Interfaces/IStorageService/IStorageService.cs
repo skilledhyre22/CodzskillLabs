@@ -14,6 +14,9 @@ namespace CodzSkillLabs.Application.Interfaces.IStorageService
        IFormFile file,
        string fileName);
 
+        Task<List<StorageUploadResponse>> UploadMultipleFilesAsync(
+        IFormFileCollection files);
+
         Task<StorageUploadResponse> UpdateFileAsync(
             IFormFile file,
             string fileName,

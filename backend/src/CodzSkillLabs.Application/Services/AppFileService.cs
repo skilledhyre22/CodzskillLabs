@@ -84,6 +84,49 @@ namespace CodzSkillLabs.Application.Services
                 "File uploaded successfully.",
                 200);
         }
+        public async Task<Result<List<AppFileResponse>>> AddMultipleFiles(
+            IFormFileCollection files,
+            Guid entityId,
+            AppModule appModule)
+        {
+            if (files == null || files.Count == 0)
+                return Result<List<AppFileResponse>>.Failure(
+                    "Please select at least one file.", 400);
+
+            if (entityId == Guid.Empty)
+                return Result<List<AppFileResponse>>.Failure(
+                    "Invalid Entity Id.", 400);
+
+            var uploadedFiles = await storageService.UploadMultipleFilesAsync(files);
+
+            var appFiles = uploadedFiles.Select((file, index) => new AppFile
+            {
+                EntityId = entityId,
+                AppModule = appModule,
+                FileId = file.FileId,
+                FileName = file.FileName,
+                FilePath = file.FileUrl,
+                FileType = files[index].ContentType
+            }).ToList();
+
+            await appFileRepository.AddRangeAsync(appFiles);
+
+            await unitOfWork.SaveChangesAsync();
+
+            var response = appFiles.Select(file => new AppFileResponse
+            {
+                Id = file.Id,
+                EntityId = file.EntityId,
+                AppModule = file.AppModule,
+                FileId = file.FileId,
+                FileName = file.FileName,
+                FilePath = file.FilePath,
+                FileType = file.FileType
+            }).ToList();
+
+            return Result<List<AppFileResponse>>.Success(
+                response, "Files uploaded successfully.", 200);
+        }
 
         public async Task<Result<bool>> DeleteFile(
      Guid entityId,
