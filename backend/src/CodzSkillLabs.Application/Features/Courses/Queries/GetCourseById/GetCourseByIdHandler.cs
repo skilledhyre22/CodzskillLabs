@@ -13,7 +13,7 @@ namespace CodzSkillLabs.Application.Features.Courses.Queries.GetCourseById
     {
         public async Task<Result<CourseResponse>> Handle(GetCourseByIdQuery request, CancellationToken cancellationToken)
         {
-            var course = await courseRepository.GetByIdAsync(request.id);
+            var course = await courseRepository.GetCourseById(request.id);
             if(course is not null)
             {
                 var response = mapper.Map<CourseResponse>(course);

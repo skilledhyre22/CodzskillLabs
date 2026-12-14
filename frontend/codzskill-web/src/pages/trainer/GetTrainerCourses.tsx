@@ -1,10 +1,10 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import type { CourseResponse } from "../../shared/types";
 import { CourseStatus } from "../../shared/enums/Enums";
+import dummy from "../../assets/dummy.png";
 
 import {
   filterCourse,
@@ -52,7 +52,7 @@ const GetTrainerCourses = () => {
         setDisplayCourses([]);
         toast.error(response.problemDetails?.title);
       }
-    } catch (error) {
+    } catch {
       setCourses([]);
       setDisplayCourses([]);
       toast.error("Unable to fetch courses");
@@ -83,14 +83,14 @@ const GetTrainerCourses = () => {
         setDisplayCourses([]);
         toast.error(response.problemDetails?.title);
       }
-    } catch (error) {
+    } catch {
       setDisplayCourses([]);
     } finally {
       setLoading(false);
     }
   };
 
-  // Filter Trainer's Courses By Price
+  // Filter Courses By Price
   const filterCourseByPrice = async () => {
     setLoading(true);
 
@@ -107,7 +107,7 @@ const GetTrainerCourses = () => {
         setDisplayCourses([]);
         toast.error(response.problemDetails?.title);
       }
-    } catch (error) {
+    } catch {
       setDisplayCourses([]);
     } finally {
       setLoading(false);
@@ -156,6 +156,7 @@ const GetTrainerCourses = () => {
 
   return (
     <div className="space-y-6">
+
       {/* Page Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -198,6 +199,7 @@ const GetTrainerCourses = () => {
           >
             + Create Course
           </button>
+
           <button
             type="button"
             onClick={() => navigate("/update-candidate-profile")}
@@ -255,6 +257,7 @@ const GetTrainerCourses = () => {
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+
               {/* Search */}
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">
@@ -379,6 +382,25 @@ const GetTrainerCourses = () => {
                   key={course.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg"
                 >
+
+                  {/* Course Image - Only One Image */}
+                  <div className="relative h-48 w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={course.images?.[0]?.filePath || dummy}
+                      alt={course.title}
+                      onError={(e) => {
+                        e.currentTarget.src = dummy;
+                      }}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+
+                    <span className="absolute bottom-3 left-3 rounded-lg bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
+                      Course Preview
+                    </span>
+                  </div>
+
                   {/* Card Header */}
                   <div className="relative overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-700 to-purple-800 px-5 py-6">
                     <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/10" />
@@ -405,18 +427,21 @@ const GetTrainerCourses = () => {
                     </div>
                   </div>
 
-                  <div className="mb-4 rounded-xl bg-indigo-50 p-3">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-indigo-400">
-                      Created By
-                    </p>
-
-                    <p className="mt-1 truncate text-sm font-semibold text-indigo-800">
-                      {course.courseCreatedBy || "Unknown"}
-                    </p>
-                  </div>
-
                   {/* Card Body */}
                   <div className="flex flex-1 flex-col p-5">
+
+                    {/* Created By */}
+                    <div className="mb-5 rounded-xl bg-indigo-50 p-3">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-indigo-400">
+                        Created By
+                      </p>
+
+                      <p className="mt-1 truncate text-sm font-semibold text-indigo-800">
+                        {course.courseCreatedBy || "Unknown"}
+                      </p>
+                    </div>
+
+                    {/* Description */}
                     <div className="mb-5">
                       <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-slate-400">
                         Description
@@ -427,6 +452,7 @@ const GetTrainerCourses = () => {
                       </p>
                     </div>
 
+                    {/* Badge Label */}
                     <div className="rounded-xl bg-slate-50 p-3">
                       <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
                         Badge Label
@@ -449,20 +475,25 @@ const GetTrainerCourses = () => {
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => navigate("/course/" + course.id)}
-                        className="w-full rounded-xl bg-indigo-600 px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-95"
-                      >
-                        View Details →
-                      </button>
-                       <button
-                        type="button"
-                        onClick={() => navigate("/cohort-by-course/" + course.id)}
-                        className="w-full rounded-xl bg-indigo-600 px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-95"
-                      >
-                        Cohort of Courses →
-                      </button>
+                      <div className="space-y-3">
+                        <button
+                          type="button"
+                          onClick={() => navigate("/course/" + course.id)}
+                          className="w-full rounded-xl bg-indigo-600 px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-95"
+                        >
+                          View Details →
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            navigate("/cohort-by-course/" + course.id)
+                          }
+                          className="w-full rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-3 text-sm font-bold text-indigo-700 transition hover:bg-indigo-100 active:scale-95"
+                        >
+                          Cohort of Courses →
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>

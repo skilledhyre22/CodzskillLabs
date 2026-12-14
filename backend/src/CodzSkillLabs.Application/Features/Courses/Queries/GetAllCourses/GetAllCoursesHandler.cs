@@ -16,7 +16,7 @@ namespace CodzSkillLabs.Application.Features.Courses.Queries.GetAllCourses
         {
             var courses = await courseRepository.GetAllCourses();
             
-            if(courses is not null && courses.Any())
+            if(courses is not null)
             {
                 
                 return Result<IEnumerable<CourseResponse>>.Success(courses, "Courses Fetched Successfully", 200);

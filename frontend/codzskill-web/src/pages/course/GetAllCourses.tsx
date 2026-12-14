@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 
 import type { CourseResponse } from "../../shared/types";
 import { CourseStatus } from "../../shared/enums/Enums";
+import dummy from "../../assets/dummy.png";
 
 import {
   getAllCourses,
@@ -318,6 +319,36 @@ const GetAllCourses = () => {
                 </div>
               </div>
 
+              {/* Course Image */}
+              <div className="group/image relative h-52 w-full overflow-hidden bg-slate-100">
+                <img
+                  src={course.images?.[0]?.filePath || dummy}
+                  alt={course.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover/image:scale-110"
+                />
+
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
+
+                {/* Category Badge */}
+                <div className="absolute left-4 top-4">
+                  <span className="rounded-full border border-white/30 bg-white/90 px-3 py-1.5 text-xs font-bold text-indigo-700 shadow-md backdrop-blur-md">
+                    {getCategoryName(course.category)}
+                  </span>
+                </div>
+
+                {/* Bottom Image Text */}
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <p className="text-xs font-medium uppercase tracking-wider text-white/80">
+                    Explore & Learn
+                  </p>
+
+                  <h3 className="mt-1 line-clamp-1 text-lg font-bold text-white">
+                    {course.title}
+                  </h3>
+                </div>
+              </div>
+
               {/* Card Body */}
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-5">
@@ -372,13 +403,14 @@ const GetAllCourses = () => {
                     >
                       View Details →
                     </button>
-                     <button
-                        type="button"
-                        onClick={() => navigate("/cohort-by-course/" + course.id)}
-                        className="w-full rounded-xl bg-indigo-600 px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-95"
-                      >
-                        Cohort of Courses →
-                      </button>
+
+                    <button
+                      type="button"
+                      onClick={() => navigate("/cohort-by-course/" + course.id)}
+                      className="w-full rounded-xl bg-indigo-600 px-3 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 active:scale-95"
+                    >
+                      Cohort of Courses →
+                    </button>
 
                     <button
                       type="button"

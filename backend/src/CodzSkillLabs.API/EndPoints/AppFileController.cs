@@ -38,7 +38,7 @@ namespace CodzSkillLabs.API.EndPoints
 
         }
 
-        [HttpGet("add-multiple-files")]
+        [HttpPost("add-multiple-files")]
         public async Task<Result<List<AppFileResponse>>> AddMultipleFiles([FromForm]IFormFileCollection files,[FromForm]Guid entityId,[FromForm]AppModule appModule)
         {
             return await appFileService.AddMultipleFiles(files, entityId, appModule);

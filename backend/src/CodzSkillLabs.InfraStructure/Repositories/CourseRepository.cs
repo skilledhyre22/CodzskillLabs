@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json;
+using CodzSkillLabs.Application.DTOs.AppFile;
 using CodzSkillLabs.Application.DTOs.Course;
 using CodzSkillLabs.Application.Interfaces.IRepository;
 using CodzSkillLabs.Domain.Entitites;
 using CodzSkillLabs.Domain.Enums;
 using CodzSkillLabs.InfraStructure.Data;
+using Dapper;
 using Microsoft.EntityFrameworkCore;
 
 namespace CodzSkillLabs.InfraStructure.Repositories
@@ -25,46 +28,138 @@ namespace CodzSkillLabs.InfraStructure.Repositories
 
         public async Task<IEnumerable<CourseResponse>> GetAllCourses()
         {
-            return await (
-                from course in context.Courses
-                join user in context.Users
-                    on course.UserId equals user.Id
-                select new CourseResponse
+            var sql = @"
+        WITH CourseImages AS
+        (
+            SELECT *,
+                ROW_NUMBER() OVER
+                (
+                    PARTITION BY EntityId
+                    ORDER BY CreatedAt, Id
+                ) AS RowNum
+            FROM AppFiles
+            WHERE AppModule = 4
+        )
+        SELECT
+            C.Id,
+            C.Title,
+            C.Description,
+            C.BadgeLabel,
+            C.Price,
+            C.UserId,
+            U.FirstName + ' ' + U.LastName AS CourseCreatedBy,
+            C.Category,
+            C.Status,
+
+            F.Id,
+            F.EntityId,
+            F.FileId,
+            F.FileName,
+            F.FilePath,
+            F.FileType,
+            F.AppModule
+
+        FROM Courses C
+        INNER JOIN Users U ON C.UserId = U.Id
+        LEFT JOIN CourseImages F
+            ON C.Id = F.EntityId AND F.RowNum = 1;
+    ";
+
+            using var connection = context.Database.GetDbConnection();
+
+
+
+            var courses = new Dictionary<Guid, CourseResponse>();
+
+            await connection.QueryAsync<CourseResponse, AppFileResponse, CourseResponse>(
+                sql,
+                (course, image) =>
                 {
-                    Id = course.Id,
-                    Title = course.Title,
-                    Description = course.Description,
-                    BadgeLabel = course.BadgeLabel,
-                    Price = course.Price,
-                    UserId = course.UserId,
-                    CourseCreatedBy = user.FirstName + " " + user.LastName,
-                    Category = course.Category,
-                    Status = course.Status
-                }
-            ).ToListAsync();
+                    if (!courses.TryGetValue(course.Id, out var existingCourse))
+                    {
+                        existingCourse = course;
+                        courses.Add(course.Id, existingCourse);
+                    }
+
+                    if (image != null && image.Id != Guid.Empty)
+                        existingCourse.Images.Add(image);
+
+                    return existingCourse;
+                },
+                splitOn: "Id"
+            );
+
+            return courses.Values.ToList();
         }
 
         public async Task<IEnumerable<CourseResponse>> GetPublishedCourses(Guid userId)
         {
-            return await (
-                from course in context.Courses
-                join user in context.Users
-                    on course.UserId equals user.Id
-                where course.UserId == userId &&
-                      course.Status == CourseStatus.Approved
-                select new CourseResponse
+            var sql = @"
+    SELECT
+        C.Id,
+        C.Title,
+        C.Description,
+        C.BadgeLabel,
+        C.Price,
+        C.UserId,
+        U.FirstName + ' ' + U.LastName AS CourseCreatedBy,
+        C.Category,
+        C.Status,
+
+        F.Id,
+        F.EntityId,
+        F.FileId,
+        F.FileName,
+        F.FilePath,
+        F.FileType,
+        F.AppModule
+
+    FROM Courses C
+    INNER JOIN Users U ON C.UserId = U.Id
+
+    OUTER APPLY
+    (
+        SELECT TOP 1 *
+        FROM AppFiles
+        WHERE EntityId = C.Id
+        AND AppModule = 4
+        ORDER BY CreatedAt, Id
+    ) F
+
+    WHERE C.UserId = @UserId
+    AND C.Status = @Status;
+    ";
+
+            using var connection = context.Database.GetDbConnection();
+
+            var courses = new Dictionary<Guid, CourseResponse>();
+            
+
+            await connection.QueryAsync<CourseResponse, AppFileResponse, CourseResponse>(
+                sql,
+                (course, image) =>
                 {
-                    Id = course.Id,
-                    Title = course.Title,
-                    Description = course.Description,
-                    BadgeLabel = course.BadgeLabel,
-                    Price = course.Price,
-                    UserId = course.UserId,
-                    CourseCreatedBy = user.FirstName + " " + user.LastName,
-                    Category = course.Category,
-                    Status = course.Status
-                }
-            ).ToListAsync();
+                    if (!courses.TryGetValue(course.Id, out var existingCourse))
+                    {
+                        existingCourse = course;
+                        existingCourse.Images = new List<AppFileResponse>();
+                        courses.Add(course.Id, existingCourse);
+                    }
+
+                    if (image != null && image.Id != Guid.Empty)
+                        existingCourse.Images.Add(image);
+
+                    return existingCourse;
+                },
+                new
+                {
+                    UserId = userId,
+                    Status = (byte)CourseStatus.Approved
+                },
+                splitOn: "Id"
+            );
+
+            return courses.Values.ToList();
         }
 
         public async Task<IEnumerable<Course>> FilterMyCourse(
@@ -97,6 +192,59 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             };
 
             return await query.ToListAsync();
+        }
+
+        public async Task<CourseResponse> GetCourseById(Guid courseId)
+        {
+            var sql = @"
+        SELECT
+            C.Id,
+            C.Title,
+            C.Description,
+            C.BadgeLabel,
+            C.Price,
+            C.UserId,
+            U.FirstName + ' ' + U.LastName AS CourseCreatedBy,
+            C.Category,
+            C.Status,
+
+            F.Id,
+            F.EntityId,
+            F.FileId,
+            F.FileName,
+            F.FilePath,
+            F.FileType,
+            F.AppModule
+
+        FROM Courses C
+        INNER JOIN Users U ON C.UserId = U.Id
+        LEFT JOIN AppFiles F
+            ON C.Id = F.EntityId
+            AND F.AppModule = 4
+
+        WHERE C.Id = @CourseId
+        ORDER BY F.CreatedAt, F.Id;
+    ";
+
+            var connection = context.Database.GetDbConnection();
+            CourseResponse? result = null;
+
+            await connection.QueryAsync<CourseResponse, AppFileResponse, CourseResponse>(
+                sql,
+                (course, image) =>
+                {
+                    result ??= course;
+
+                    if (image != null && image.Id != Guid.Empty)
+                        result.Images.Add(image);
+
+                    return result;
+                },
+                new { CourseId = courseId },
+                splitOn: "Id"
+            );
+
+            return result;
         }
     }
 }

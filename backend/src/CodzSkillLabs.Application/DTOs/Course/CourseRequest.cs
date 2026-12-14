@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using CodzSkillLabs.Domain.Enums;
+using Microsoft.AspNetCore.Http;
 
 namespace CodzSkillLabs.Application.DTOs.Course
 {
@@ -16,5 +17,8 @@ namespace CodzSkillLabs.Application.DTOs.Course
             public decimal Price { get; set; }
 
             public string? BadgeLabel { get; set; }
+
+            public IFormFileCollection? Files {  get; set; }
+
         }
     }

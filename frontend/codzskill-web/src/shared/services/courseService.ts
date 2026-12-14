@@ -3,6 +3,8 @@ import type { CourseRequest, CourseResponse, CourseUpdateRequest, CourseUpdateSt
 import type { Result } from "../utilis/result";
 
 export const createCourse=async(model:CourseRequest):Promise<Result<CourseResponse>>=>{
+   console.log("t",model.title)
+   console.log("d",model.description)
     return (await apiClient.post<Result<CourseResponse>>("course/create-course",model))?.data;
 }
 

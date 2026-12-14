@@ -30,3 +30,24 @@ export const deleteFile = async (entityId: string,appModule: number):Promise<Res
     })).data;
 };
 
+
+export const addMultipleFiles = async (
+    files: FileList,
+    entityId: string,
+    appModule: number
+): Promise<Result<AppFileResponse[]>> => {
+
+    const formData = new FormData();
+
+    for (let i = 0; i < files.length; i++) {
+        formData.append("files", files[i]);
+    }
+
+    formData.append("entityId", entityId);
+    formData.append("appModule", appModule.toString());
+
+    return (await apiClient.post<Result<AppFileResponse[]>>(
+        "appfile/add-multiple-files",
+        formData
+    )).data;
+};

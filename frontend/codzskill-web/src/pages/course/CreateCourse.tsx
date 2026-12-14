@@ -6,11 +6,11 @@ import { courseSchema } from "../../shared/types/schema/course/CourseRequestSche
 import { createCourse } from "../../shared/services/courseService";
 import { toast } from "react-toastify";
 import { getEnumKeyValue } from "../../shared/utilis/enumToArray";
-import { CourseCategory } from "../../shared/enums/Enums";
-import { useNavigate } from "react-router-dom";
+import { AppModule, CourseCategory } from "../../shared/enums/Enums";
+import { addMultipleFiles } from "../../shared/services/appFileService";
+
 
 const CreateCourse = () => {
-    const navigate=useNavigate();
     const {
         register,
         handleSubmit,
@@ -20,17 +20,32 @@ const CreateCourse = () => {
         resolver: zodResolver(courseSchema)
     });
 
-    const submit = async (model: CourseRequest) => {
-        const response = await createCourse(model);
+const submit = async (model: CourseRequest) => {
+    const { files, ...courseData } = model;
 
-        if (response.isSuccess) {
-            toast.success(response.message);
-            //  navigate("/get-all-courses")
-            reset();
-        } else {
-            toast.error(response.problemDetails?.title);
+    const response = await createCourse(courseData);
+
+    if (response.isSuccess) {
+        toast.success(response.message);
+
+        if (files && files.length > 0) {
+            console.log("Course Id:", response.data.id);
+            console.log("Selected Files:", files.length);
+
+            const fileResponse = await addMultipleFiles(
+                files,
+                response.data.id,
+                AppModule.Course
+            );
+
+            console.log("File Response:", fileResponse);
         }
-    };
+
+        reset();
+    } else {
+        toast.error(response.problemDetails?.title);
+    }
+};
 
     return (
         <div className="min-h-screen bg-gray-50 p-6 md:p-10">
@@ -150,6 +165,11 @@ const CreateCourse = () => {
                             </p>
                         )}
                     </div>
+                    <input {...register("files")}
+                     type="file"
+                     multiple
+                    accept="image/*"
+                    />
 
                     <div className="flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-6 sm:flex-row">
                         <button

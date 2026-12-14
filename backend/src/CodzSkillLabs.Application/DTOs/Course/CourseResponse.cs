@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
+using System.Text.Json;
+using CodzSkillLabs.Application.DTOs.AppFile;
 using CodzSkillLabs.Domain.Enums;
 
 namespace CodzSkillLabs.Application.DTOs.Course
@@ -16,5 +19,9 @@ namespace CodzSkillLabs.Application.DTOs.Course
         public string CourseCreatedBy { get; set; }= string.Empty;
         public CourseCategory Category { get; set; }
         public CourseStatus Status { get; set; }
+
+
+        public List<AppFileResponse> Images { get; set; } = new(); 
+
     }
 }

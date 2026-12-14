@@ -5,9 +5,10 @@ import type { CourseResponse } from "../../shared/types";
 import { getCourseById } from "../../shared/services/courseService";
 import { toast } from "react-toastify";
 import { CourseStatus } from "../../shared/enums/Enums";
+import dummy from "../../assets/dummy.png";
 
 const GetCourseDetails = () => {
-  const [course, SetCourse] = useState<CourseResponse>();
+  const [course, setCourse] = useState<CourseResponse>();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 
@@ -17,9 +18,9 @@ const GetCourseDetails = () => {
     const response = await getCourseById(id as string);
 
     if (response.isSuccess && response.data) {
-      SetCourse(response.data);
+      setCourse(response.data);
     } else {
-      SetCourse(undefined);
+      setCourse(undefined);
       toast.error(response.problemDetails?.title || "Course not found");
     }
   };
@@ -202,26 +203,104 @@ const GetCourseDetails = () => {
               </p>
             </div>
 
-            {/* Course Information */}
-            <div className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-100 pt-6 sm:grid-cols-2">
-              <div className="rounded-xl bg-slate-50 p-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
-                  Category
-                </p>
+            {/* Course Gallery */}
+            <div className="mt-10 border-t border-slate-100 pt-8">
+              <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
+                    Course Gallery
+                  </p>
 
-                <p className="mt-2 font-semibold text-slate-800">
-                  {getCategoryName(course.category)}
-                </p>
+                  <h3 className="mt-2 text-xl font-bold text-slate-900">
+                    Explore Course Images
+                  </h3>
+
+                  <p className="mt-1 text-sm text-slate-500">
+                    Visual previews of this course.
+                  </p>
+                </div>
+
+                <span className="w-fit rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700">
+                  {course.images?.length || 0}{" "}
+                  {(course.images?.length || 0) === 1 ? "Image" : "Images"}
+                </span>
               </div>
 
-              <div className="rounded-xl bg-slate-50 p-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
-                  Course Status
-                </p>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {course.images && course.images.length > 0 ? (
+                  course.images.map((image) => (
+                    <div
+                      key={image.id}
+                      className="group relative h-56 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm"
+                    >
+                      <img
+                        src={image.filePath || dummy}
+                        alt={course.title}
+                        onError={(e) => {
+                          e.currentTarget.src = dummy;
+                        }}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
 
-                <p className="mt-2 font-semibold text-slate-800">
-                  {getStatusLabel(course.status)}
-                </p>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+                    </div>
+                  ))
+                ) : (
+                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:col-span-2 lg:col-span-3">
+                    <img
+                      src={dummy}
+                      alt="Course"
+                      className="h-64 w-full object-contain p-6"
+                    />
+
+                    <p className="pb-5 text-center text-sm text-slate-500">
+                      No course images available.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Course Information */}
+            <div className="mt-10 border-t border-slate-100 pt-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
+                Course Information
+              </p>
+
+              <h3 className="mt-2 text-xl font-bold text-slate-900">
+                Basic Details
+              </h3>
+
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Category
+                  </p>
+
+                  <p className="mt-2 font-semibold text-slate-800">
+                    {getCategoryName(course.category)}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Course Status
+                  </p>
+
+                  <p className="mt-2 font-semibold text-slate-800">
+                    {getStatusLabel(course.status)}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 sm:col-span-2">
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Course Created By
+                  </p>
+
+                  <p className="mt-2 font-semibold text-slate-800">
+                    {course.courseCreatedBy}
+                  </p>
+                </div>
               </div>
             </div>
 

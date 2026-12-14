@@ -159,11 +159,23 @@ export const RegisterPage: React.FC = () => {
 
         </form>
 
-        <div className="mt-5 flex justify-end text-xs text-slate-500">
-          <Link to="/login" className="text-violet-600 hover:underline">
+         <div className="mt-5 flex items-center justify-between text-xs">
+          <a
+            href="/trainer-apply"
+            className="text-purple-600 hover:underline"
+          >
+            Switch to Trainer Signup
+          </a>
+
+          <a
+            href="/login"
+            className="text-purple-600 hover:underline"
+          >
             Already registered? Login
-          </Link>
+          </a>
         </div>
+
+        
 
       </div>
     </div>

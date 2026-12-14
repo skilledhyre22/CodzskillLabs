@@ -26,5 +26,7 @@ export enum CohortStatus
     {
         Trainer=1,
         Candidate=2,
-        Interviewer=3
+        Interviewer=3,
+        Course=4
+
     }

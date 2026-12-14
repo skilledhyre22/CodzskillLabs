@@ -14,5 +14,7 @@ namespace CodzSkillLabs.Application.Interfaces.IRepository
         Task<IEnumerable<Course>> FilterMyCourse(decimal price,Guid userId);
         Task<IEnumerable<Course>> GetAllCourses(string? search, string? sortByPrice);
 
+        Task<CourseResponse> GetCourseById(Guid courseId);
+
     }
 }

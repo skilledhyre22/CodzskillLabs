@@ -15,7 +15,7 @@ namespace CodzSkillLabs.Application.Features.Cohorts.Queries.GetAllCohorts
         public async Task<Result<IEnumerable<CohortResponse>>> Handle(GetAllCohortsQuery request, CancellationToken cancellationToken)
         {
             var cohorts = await cohortRepository.GetAllCohorts();
-            if (cohorts is not null && cohorts.Any())
+            if (cohorts is not null)
             {
                 return Result<IEnumerable<CohortResponse>>.Success(cohorts, "All Cohorts Fetched Successfully", 200); ;
             }

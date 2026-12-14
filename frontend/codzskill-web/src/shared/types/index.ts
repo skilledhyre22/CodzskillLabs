@@ -146,6 +146,7 @@ export interface CourseRequest
   category:CourseCategory,
   price:number,
   badgeLabel?:string
+  files?:FileList
 }
 
 export interface CourseResponse
@@ -159,6 +160,7 @@ export interface CourseResponse
   status:CourseStatus,
   userId:string,
   courseCreatedBy:string
+  images:AppFileResponse[]
 }
 export interface CourseUpdateRequest
 {

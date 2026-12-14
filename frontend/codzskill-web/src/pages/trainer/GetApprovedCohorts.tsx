@@ -15,7 +15,6 @@ const GetApprovedCohorts = () => {
 
         if (response.isSuccess) {
             SetCohorts(response.data)
-            console.log(response)
         }
         else {
             toast.error(response.problemDetails?.title)

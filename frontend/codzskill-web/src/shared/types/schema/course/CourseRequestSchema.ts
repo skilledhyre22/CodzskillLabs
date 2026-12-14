@@ -10,5 +10,11 @@ export const courseSchema = z.object({
 
     price: z.number().min(0, "Price cannot be negative"),
 
-    badgeLabel: z.string().optional()
+    badgeLabel: z.string().optional(),
+
+   files: z.custom<FileList>()
+    .optional()
+    .refine(
+        files => !files || Array.from(files)
+    )
 });

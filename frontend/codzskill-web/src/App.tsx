@@ -1,8 +1,5 @@
 
-// import React from 'react';
-// import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-
-import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import RegisterPage from "./modules/auth/RegistrationPage";
 import { LoginPage } from "./modules/auth/LoginPage";
 import LearnerDashBoardPage from "./modules/candidate/LearnerDashBoardPage";
@@ -26,7 +23,6 @@ import CreateCohort from "./pages/cohort/CreateCohort";
 import UpdateCohort from "./pages/cohort/UpdateCohort";
 import GetCohortDetails from "./pages/cohort/GetCohortDetails";
 import CohortByCourse from "./pages/cohort/CohortByCourse";
-
 import GetAllCohorts from "./pages/cohort/GetAllCohorts";
 import CreatePermission from "./pages/permission/CreatePermission";
 import GetAllPermissions from "./pages/permission/GetAllPermissions";
@@ -41,116 +37,69 @@ import ForgotPasswordPage from "./modules/auth/ForgotPassword";
 import ResetPasswordPage from "./modules/auth/ResetPassword";
 import GetTrainerProfile from "./pages/trainer/GetTrainerProfile";
 import GetCandidateProfile from "./pages/candidate/GetCandidateProfile";
-
-
-// // import { AuthProvider } from './app/providers/AuthProvider';
-
-// import { PublicLayout } from './shared/layouts/PublicLayout';
-
-// import { LandingPage } from './pages/LandingPage';
-
-// import { ExploreCoursesPage } from './modules/courses/ExploreCoursesPage';
-// import { CohortDetailsPage } from './modules/courses/CohortDetailsPage';
-
-// import { CorporateTrainingPage } from './modules/corporate/CorporateTraining';
-
-// import { JoinPage } from './modules/auth/JoinPage';
-// import { RegisterPage } from './modules/auth/RegistrationPage';
-// import { LoginPage } from './modules/auth/LoginPage';
-
-// import { LearnerDashboardPage } from './modules/candidate/LearnerDashBoardPage';
-// import { TrainerDashboardPage } from './modules/trainer/TrainerDashBoardPage';
-
-// import { LiveClassPage } from './modules/live-sessions/LiveClassPage';
+import GetCourses from "./shared/components/course/GetCourses";
+import Navbar from "./shared/components/Navbar/Navbar";
+import JoinPage from "./shared/components/JoinPage.tsx/JoinPage";
 
 export const App: React.FC = () => {
   return (
-    // // <AuthProvider>
-    //   <BrowserRouter>
-          <>
-           <BrowserRouter>
-           <Routes>
-            <Route path="/register" element={<RegisterPage/>}></Route>
-            <Route path="/login" element={<LoginPage/>}></Route>
-            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route path="/reset-password" element={<ResetPasswordPage />} />
-            <Route path="/candidate-profile" element={<CandidateProfile/>}></Route>
-            <Route path="/update-candidate-profile" element={<UpdateProfile/>}></Route>
-            <Route path="/learner-dashboardPage" element={<LearnerDashBoardPage/>}></Route>
-            <Route path="/superadmin-dashboardPage" element={<SuperAdminDashboard/>}></Route>
-          {/* <Route path="/unauthorized" element={<Unauthorized />} /> */}
+    <BrowserRouter>
+      <Navbar />
 
-<Route
-  path="/trainer-dashboardPage"
-  element={
-    
-      <TrainerDashboard />
-    
-  }
-/>
-<Route/>
-            <Route path="/get-all-users" element={<GetAllUsers/>}></Route>
-            <Route path="/user/:id" element={<ViewUserDetails/>}></Route>
-            <Route path="/update-user/:id" element={<UpdateUser/>}></Route>
-            <Route path="/trainer-apply" element={<TrainerApply/>}></Route>
-            <Route path="/trainer-profile" element={<GetTrainerProfile/>}></Route>
-            <Route path="/get-all-trainers" element={<GetAllTrainers/>}></Route>
-            <Route path="/trainer/:id" element={<GetTrainerDetails/>}></Route>
-            <Route path="/update-trainer-details/:id" element={<UpdateTrainerDetails/>}></Route>
-            <Route path="/create-course" element={<CreateCourse/>}></Route>
-            <Route path="/get-all-courses" element={<GetAllCourses/>}></Route>
-            <Route path="/course/:id" element={<GetCourseDetails/>}></Route>
-            <Route path="/update-course/:id" element={<UpdateCourse/>}></Route>
-            <Route path="/update-course-status/:id" element={<UpdateCourseStatus/>}></Route>
+      <Routes>
+        <Route path="/" element={<GetCourses />} />
 
-            <Route path="/add-cohort" element={<CreateCohort/>}></Route>
-            <Route path="/all-cohorts" element={<GetAllCohorts/>}></Route>
-            <Route path="/update-cohort/:id" element={<UpdateCohort/>}></Route>
-            <Route path="/cohort/:id" element={<GetCohortDetails/>}></Route>
-            <Route path="/cohort-by-course/:id" element={<CohortByCourse/>}></Route>
-            <Route path="/create-permission" element={<CreatePermission/>}></Route>
-            <Route path="/get-permissions" element={<GetAllPermissions/>}></Route>
-            <Route path="/update-permission/:id" element={<UpdatePermission/>}></Route>
-            <Route path="/create-role-permission" element={<CreateRolePermission/>}></Route>
-            <Route path="/update-role-permission/:id" element={<UpdateRolePermission/>}></Route>
-            <Route path="/get-role-permissions" element={<GetAllRolePermissions/>}></Route>
-            <Route path="/create-user-permission" element={<CreateUserPermission/>}></Route>
-            <Route path="/update-user-permission/:id" element={<UpdateUserPermission/>}></Route>
-            <Route path="/get-user-permission" element={<GetAllUserPermissions/>}></Route>
-            <Route path="/candidate-profile" element={<GetCandidateProfile/>}></Route>
-            
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/community" element={<JoinPage />} />
 
-           </Routes>
-          </BrowserRouter>
-          </> 
+        <Route path="/candidate-profile" element={<CandidateProfile />} />
+        <Route path="/update-candidate-profile" element={<UpdateProfile />} />
+        <Route path="/learner-dashboardPage" element={<LearnerDashBoardPage />} />
+        <Route path="/superadmin-dashboardPage" element={<SuperAdminDashboard />} />
 
-    //     <Routes>
-    //       {/* Dark-header public landing route */}
-    //       <Route element={<PublicLayout navbarVariant="dark" />}>
-    //         <Route path="/" element={<LandingPage />} />
-    //         <Route path="/courses" element={<ExploreCoursesPage />} />
-    //       </Route>
+        <Route path="/trainer-dashboardPage" element={<TrainerDashboard />} />
 
-    //       {/* Light-header public routes matching screenshot */}
-    //       <Route element={<PublicLayout navbarVariant="light" />}>
-    //         <Route path="/cohorts/:slug" element={<CohortDetailsPage />} />
-    //         <Route path="/corporate" element={<CorporateTrainingPage />} />
-    //         <Route path="/join" element={<JoinPage />} />
-    //         <Route path="/register" element={<RegisterPage />} />
-    //         <Route path="/login" element={<LoginPage />} />
-    //       </Route>
+        <Route path="/get-all-users" element={<GetAllUsers />} />
+        <Route path="/user/:id" element={<ViewUserDetails />} />
+        <Route path="/update-user/:id" element={<UpdateUser />} />
 
-    //       {/* Dedicated Dashboard & Live Classroom experiences */}
-    //       <Route path="/learner/dashboard" element={<LearnerDashboardPage />} />
-    //       <Route path="/trainer/dashboard" element={<TrainerDashboardPage />} />
-    //       <Route path="/live-class" element={<LiveClassPage />} />
+        <Route path="/trainer-apply" element={<TrainerApply />} />
+        <Route path="/trainer-profile" element={<GetTrainerProfile />} />
+        <Route path="/get-all-trainers" element={<GetAllTrainers />} />
+        <Route path="/trainer/:id" element={<GetTrainerDetails />} />
+        <Route path="/update-trainer-details/:id" element={<UpdateTrainerDetails />} />
 
-    //       {/* Fallback */}
-    //       <Route path="*" element={<Navigate to="/" replace />} />
-    //     </Routes>
-    //   </BrowserRouter>
-    // // </AuthProvider>
- 
+        <Route path="/create-course" element={<CreateCourse />} />
+        <Route path="/get-all-courses" element={<GetAllCourses />} />
+        <Route path="/course/:id" element={<GetCourseDetails />} />
+        <Route path="/update-course/:id" element={<UpdateCourse />} />
+        <Route path="/update-course-status/:id" element={<UpdateCourseStatus />} />
+
+        <Route path="/add-cohort" element={<CreateCohort />} />
+        <Route path="/all-cohorts" element={<GetAllCohorts />} />
+        <Route path="/update-cohort/:id" element={<UpdateCohort />} />
+        <Route path="/cohort/:id" element={<GetCohortDetails />} />
+        <Route path="/cohort-by-course/:id" element={<CohortByCourse />} />
+
+        <Route path="/create-permission" element={<CreatePermission />} />
+        <Route path="/get-permissions" element={<GetAllPermissions />} />
+        <Route path="/update-permission/:id" element={<UpdatePermission />} />
+
+        <Route path="/create-role-permission" element={<CreateRolePermission />} />
+        <Route path="/update-role-permission/:id" element={<UpdateRolePermission />} />
+        <Route path="/get-role-permissions" element={<GetAllRolePermissions />} />
+
+        <Route path="/create-user-permission" element={<CreateUserPermission />} />
+        <Route path="/update-user-permission/:id" element={<UpdateUserPermission />} />
+        <Route path="/get-user-permission" element={<GetAllUserPermissions />} />
+
+        <Route path="/get-candidate-profile" element={<GetCandidateProfile />} />
+        <Route path="/get-course" element={<GetCourses />} />
+      </Routes>
+    </BrowserRouter>
   );
 };
 
