@@ -1,11 +1,13 @@
 ﻿using CodzSkillLabs.Application.DTOs.Course;
 using CodzSkillLabs.Application.Features.Courses.Commands.CreateCourse;
+using CodzSkillLabs.Application.Features.Courses.Commands.ToggleCoursePublic;
 using CodzSkillLabs.Application.Features.Courses.Commands.UpdateCourse;
 using CodzSkillLabs.Application.Features.Courses.Commands.UpdateCourseStatus;
 using CodzSkillLabs.Application.Features.Courses.Queries.FilterCourseQuery;
 using CodzSkillLabs.Application.Features.Courses.Queries.GetAllCourses;
 using CodzSkillLabs.Application.Features.Courses.Queries.GetAllCoursesForAdmin;
 using CodzSkillLabs.Application.Features.Courses.Queries.GetCourseById;
+using CodzSkillLabs.Application.Features.Courses.Queries.GetPublicCourses;
 using CodzSkillLabs.Application.Features.Courses.Queries.GetPublishedCourses;
 using CodzSkillLabs.Application.Features.Courses.Queries.SearchCourseQuery;
 using CodzSkillLabs.Application.Utility;
@@ -85,5 +87,19 @@ namespace CodzSkillLabs.API.EndPoints
             return await sender.Send(new GetAllCoursesForAdminQuery(name,sortByPrice));
         }
 
+        [Authorize]
+        [HttpPut("toggle-public/{courseId:guid}")]
+        public async Task<Result<bool>> TogglePublic(Guid courseId)
+        {
+            return await sender.Send(new ToggleCoursePublicCommand(courseId));
+        }
+
+
+        [AllowAnonymous]
+        [HttpGet("public-courses")]
+        public async Task<Result<IEnumerable<CourseResponse>>> GetPublicCourses()
+        {
+            return await sender.Send(new GetPublicCoursesQuery());
+        }
     }
 }

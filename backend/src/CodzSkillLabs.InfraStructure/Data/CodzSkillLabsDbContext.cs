@@ -28,6 +28,10 @@ namespace CodzSkillLabs.InfraStructure.Data
         public DbSet<UserPermission> UserPermissions { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
         public DbSet<AppFile> AppFiles { get; set; }
+        public DbSet<CohortCurriculum> CohortCurriculums { get; set; }
+        public DbSet<CohortProject> CohortProjects { get; set; }
+        public DbSet<CohortSchedule> CohortSchedules { get; set; }
+        public DbSet<CohortFAQ> CohortFAQs { get; set; }
 
     }
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using CodzSkillLabs.Application.Interfaces.IService.Settings;
 using Microsoft.Extensions.Options;
 
 namespace CodzSkillLabs.InfraStructure.EmailService
 {
+    using CodzSkillLabs.Application.Interfaces.IService.IEmailService.Settings;
     using MailKit;
     using MailKit.Net.Smtp;
     using MailKit.Security;

@@ -1,11 +1,16 @@
 ﻿using CodzSkillLabs.Application.DTOs.Cohort;
+using CodzSkillLabs.Application.DTOs.Trainer;
+using CodzSkillLabs.Application.Features.Cohorts.Commands.AssignTrainerToCohort;
+using CodzSkillLabs.Application.Features.Cohorts.Commands.ChangeCohortTrainer;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.CreateCohort;
+using CodzSkillLabs.Application.Features.Cohorts.Commands.RemoveTrainerFromCohort;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.UpdateCohort;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.UpdateCohortSatus;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetAllCohorts;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetCohortByCourseId;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetCohortById;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetCohortBySpecificUser;
+using CodzSkillLabs.Application.Features.Cohorts.Queries.GetCohortTrainer;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetPublishedCohorts;
 using CodzSkillLabs.Application.Utility;
 using MediatR;
@@ -69,5 +74,34 @@ namespace CodzSkillLabs.API.EndPoints
         }
 
 
+        [HttpGet("get-cohort-trainer")]
+        public async Task<Result<CohortTrainerResponse>> Handle(GetCohortTrainerQuery request,CancellationToken cancellationToken)
+        {
+            return await sender.Send(new GetCohortTrainerQuery(request.cohortId));
+        }
+
+        [HttpPost("assign-trainer-to-cohort")]
+        public async Task<Result<AssignTrainerResponse>> Handle(
+            AssignTrainerToCohortCommand request,
+            CancellationToken cancellationToken)
+        {
+            return await sender.Send(new AssignTrainerToCohortCommand(request.cohortId, request.trainerId));
+        }
+
+        [HttpPut("change-trainer-to-cohort")]
+        public async Task<Result<AssignTrainerResponse>> Handle(
+            ChangeCohortTrainerCommand request,
+            CancellationToken cancellationToken)
+        {
+            return await sender.Send(new ChangeCohortTrainerCommand(request.cohortId, request.trainerId));
+        }
+
+        [HttpDelete("remove-trainer-to-cohort")]
+        public async Task<Result<AssignTrainerResponse>> Handle(
+            RemoveTrainerFromCohortCommand request,
+            CancellationToken cancellationToken)
+        {
+            return await sender.Send(new RemoveTrainerFromCohortCommand(request.cohortId));
+        }
     }
 }

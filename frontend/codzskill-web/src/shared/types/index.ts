@@ -159,7 +159,8 @@ export interface CourseResponse
   badgeLabel?:string,
   status:CourseStatus,
   userId:string,
-  courseCreatedBy:string
+  courseCreatedBy:string,
+  isPublic:boolean,
   images:AppFileResponse[]
 }
 export interface CourseUpdateRequest

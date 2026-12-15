@@ -11,6 +11,8 @@ namespace CodzSkillLabs.Application.Interfaces.IRepository
         Task<IEnumerable<CohortResponse>> GetAllCohorts();
         Task<CohortResponse> GetCohortById(Guid id);
 
+        Task<CohortTrainerResponse?> GetCohortTrainer(Guid cohortId);
+
         Task<IEnumerable<CohortResponse>> GetPublishedCohorts(Guid userId);
 
         Task<IEnumerable<CohortResponse>> GetCohortsByUserId(Guid userId);

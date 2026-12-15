@@ -5,7 +5,7 @@ using Carter;
 using CodzSkillLabs.API.Authorization;
 using CodzSkillLabs.API.MiddleWare;
 using CodzSkillLabs.Application;
-using CodzSkillLabs.Application.Interfaces.IService.Settings;
+using CodzSkillLabs.Application.Interfaces.IService.IEmailService.Settings;
 using CodzSkillLabs.InfraStructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;

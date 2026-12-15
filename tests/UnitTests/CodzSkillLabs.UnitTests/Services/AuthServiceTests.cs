@@ -6,7 +6,7 @@ using CodzSkillLabs.Application.Interfaces.IAppEncryption;
 using CodzSkillLabs.Application.Interfaces.IJWTProvider;
 using CodzSkillLabs.Application.Interfaces.IRepository;
 using CodzSkillLabs.Application.Interfaces.IService;
-using CodzSkillLabs.Application.Interfaces.IService.Settings;
+using CodzSkillLabs.Application.Interfaces.IService.IEmailService.Settings;
 using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
 using CodzSkillLabs.Application.Interfaces.TemplateRenderer;
 using CodzSkillLabs.Application.Services;

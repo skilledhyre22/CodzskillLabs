@@ -3,7 +3,7 @@ using CodzSkillLabs.Application.Interfaces;
 using CodzSkillLabs.Application.Interfaces.IAppEncryption;
 using CodzSkillLabs.Application.Interfaces.IJWTProvider;
 using CodzSkillLabs.Application.Interfaces.IRepository;
-using CodzSkillLabs.Application.Interfaces.IService.Settings;
+using CodzSkillLabs.Application.Interfaces.IService.IEmailService.Settings;
 using CodzSkillLabs.Application.Interfaces.IStorageService;
 using CodzSkillLabs.Application.Interfaces.IStorageService.Settings;
 using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
@@ -51,6 +51,10 @@ namespace CodzSkillLabs.InfraStructure
             services.AddScoped<IStorageService, ImageKitStorageService>();
             services.AddScoped<IAppFileRepository, AppFileRepository>();
             services.Configure<ImageKItSettings>(configuration.GetSection("ImageKitSettings"));
+            services.AddScoped<ICohortCurriculumRepository, CohortCurriculumRepository>();
+            services.AddScoped<ICohortScheduleRepository, CohortScheduleRepository>();
+            services.AddScoped<ICohortFaqRepository, CohortFaqRepository>();
+            services.AddScoped<ICohortProjectRepository, CohortProjectRepository>();
             return services;
         }
     }

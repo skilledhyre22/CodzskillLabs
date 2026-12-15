@@ -24,6 +24,10 @@ namespace CodzSkillLabs.Application
             (Assembly.GetExecutingAssembly()));
             services.AddScoped<IRefreshTokenService,RefreshTokenService>();
             services.AddScoped<IAppFileService,AppFileService>();
+            services.AddScoped<ICohortCurriculumService,CohortCurriculumService>();
+            services.AddScoped<ICohortFaqService,CohortFaqService>();
+            services.AddScoped<ICohortProjectService,CohortProjectService>();
+            services.AddScoped<ICohortScheduleService,CohortScheduleService>();
             return services;
         }
     }

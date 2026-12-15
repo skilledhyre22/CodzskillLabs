@@ -118,6 +118,30 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             return result;
         }
 
+        public async Task<CohortTrainerResponse?> GetCohortTrainer(Guid cohortId)
+        {
+            var result = $@"SELECT
+    C.Id AS CohortId,
+    C.Name AS CohortName,
+    T.Id AS TrainerId,
+    U.FirstName + ' ' + U.LastName AS TrainerName,
+    U.Email AS TrainerEmail,
+    T.PrimarySkill,
+    T.YearsOfExperience,
+    T.Designation,
+    T.Bio,
+    AF.FilePath
+FROM Cohorts C
+LEFT JOIN Trainers T ON C.TrainerId = T.Id
+LEFT JOIN Users U ON T.UserId = U.Id
+LEFT JOIN AppFiles AF
+    ON AF.EntityId = T.Id
+    AND AF.AppModule = @AppModule
+WHERE C.Id = @CohortId";
+            return await FirstOrDefaultAsync<CohortTrainerResponse>(result, new { cohortId });
+
+        }
+
         public async Task<IEnumerable<CohortResponse>> GetPendingCohorts()
         {
             var result = await (

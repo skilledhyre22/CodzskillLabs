@@ -2,15 +2,27 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { CourseResponse } from "../../shared/types";
-import { getCourseById } from "../../shared/services/courseService";
+import { getCourseById, toggleCourse } from "../../shared/services/courseService";
 import { toast } from "react-toastify";
 import { CourseStatus } from "../../shared/enums/Enums";
 import dummy from "../../assets/dummy.png";
+import { getUserRole } from "../../shared/services/authService";
 
 const GetCourseDetails = () => {
   const [course, setCourse] = useState<CourseResponse>();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
+  const ToggleCourse=async(id:string)=>{
+    const response=await toggleCourse(id as string)
+    if(response.isSuccess){
+      toast.success(response.message)
+      await fetchById();
+    }
+    else
+    {
+      toast.error(response.problemDetails?.title)
+    }
+  }
 
   const { id } = useParams();
 
@@ -301,6 +313,15 @@ const GetCourseDetails = () => {
                     {course.courseCreatedBy}
                   </p>
                 </div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 sm:col-span-2">
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Course Publically Visible
+                  </p>
+
+                  <p className="mt-2 font-semibold text-slate-800">
+                    {course.isPublic ? "Public":"Private"}
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -323,6 +344,15 @@ const GetCourseDetails = () => {
               >
                 Update Course →
               </button>
+              {getUserRole() === "SuperAdmin" && (
+   <button
+    type="button"
+    onClick={() => ToggleCourse(course.id)}
+    className="rounded-xl bg-indigo-600 px-7 py-3 text-sm font-bold text-white"
+  >
+    {course.isPublic ? "Make Private" : "Make Public"}
+   </button>
+)}
             </div>
           </div>
         </div>

@@ -6,6 +6,10 @@ using CodzSkillLabs.Application.DTOs.AppFile;
 using CodzSkillLabs.Application.DTOs.Auth;
 using CodzSkillLabs.Application.DTOs.Candidate;
 using CodzSkillLabs.Application.DTOs.Cohort;
+using CodzSkillLabs.Application.DTOs.CohortCurriculum;
+using CodzSkillLabs.Application.DTOs.CohortFaq;
+using CodzSkillLabs.Application.DTOs.CohortProject;
+using CodzSkillLabs.Application.DTOs.CohortSchedule;
 using CodzSkillLabs.Application.DTOs.Course;
 using CodzSkillLabs.Application.DTOs.Permission;
 using CodzSkillLabs.Application.DTOs.RefreshToken;
@@ -46,6 +50,7 @@ namespace CodzSkillLabs.Application.Mappings
             CreateMap<CohortUpdateRequest, Cohort>().ReverseMap();
             CreateMap<CohortResponse, Cohort>().ReverseMap();
             CreateMap<CohortUpdateStatus, Cohort>().ReverseMap();
+            CreateMap<CohortTrainerResponse, Cohort>().ReverseMap();
         }
     }
     public class TrainerProfile : Profile
@@ -55,6 +60,7 @@ namespace CodzSkillLabs.Application.Mappings
             CreateMap<TrainerRequest, Course>().ReverseMap();
             CreateMap<Trainer, TrainerResponse>().ReverseMap();
             CreateMap<TrainerUpdateRequest, Trainer>().ReverseMap();
+            CreateMap<AssignTrainerResponse, Trainer>().ReverseMap();
         }
     }
     public class CourseProfile : Profile
@@ -117,6 +123,43 @@ namespace CodzSkillLabs.Application.Mappings
         public CandidateProfile()
         {
             CreateMap<CandidateResponse, Candidate>().ReverseMap();
+        }
+    }
+
+    public class CohortCurriculumProfile : Profile
+    {
+        public CohortCurriculumProfile()
+        {
+            CreateMap<CohortCurriculumRequest, CohortCurriculum>().ReverseMap();
+            CreateMap<UpdateCohortCurriculumRequest, CohortCurriculum>().ReverseMap();
+            CreateMap<CohortCurriculumResponse, CohortCurriculum>().ReverseMap();
+        }
+    }
+    public class CohortScheduleProfile : Profile
+    {
+        public CohortScheduleProfile()
+        {
+            CreateMap<CohortScheduleRequest, CohortSchedule>().ReverseMap();
+            CreateMap<UpdateCohortScheduleRequest, CohortSchedule>().ReverseMap();
+            CreateMap<CohortScheduleResponse, CohortSchedule>().ReverseMap();
+        }
+    }
+    public class CohortProjectProfile : Profile
+    {
+        public CohortProjectProfile()
+        {
+            CreateMap<CohortProjectRequest, CohortProject>().ReverseMap();
+            CreateMap<UpdateCohortProjectRequest, CohortProject>().ReverseMap();
+            CreateMap<CohortProjectResponse, CohortProject>().ReverseMap();
+        }
+    }
+    public class CohortFaqProfile : Profile
+    {
+        public CohortFaqProfile()
+        {
+            CreateMap<CohortFAQRequest, CohortFAQ>().ReverseMap();
+            CreateMap<UpdateCohortFAQRequest, CohortFAQ>().ReverseMap();
+            CreateMap<CohortFAQResponse, CohortFAQ>().ReverseMap();
         }
     }
 }

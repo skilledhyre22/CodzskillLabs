@@ -50,6 +50,7 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             U.FirstName + ' ' + U.LastName AS CourseCreatedBy,
             C.Category,
             C.Status,
+            C.IsPublic,
 
             F.Id,
             F.EntityId,
@@ -105,6 +106,7 @@ namespace CodzSkillLabs.InfraStructure.Repositories
         U.FirstName + ' ' + U.LastName AS CourseCreatedBy,
         C.Category,
         C.Status,
+        C.IsPublic,
 
         F.Id,
         F.EntityId,
@@ -204,10 +206,10 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             C.BadgeLabel,
             C.Price,
             C.UserId,
+            C.isPublic,
             U.FirstName + ' ' + U.LastName AS CourseCreatedBy,
             C.Category,
             C.Status,
-
             F.Id,
             F.EntityId,
             F.FileId,
@@ -245,6 +247,75 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             );
 
             return result;
+        }
+
+        public async Task<IEnumerable<CourseResponse>> GetPublicCourses()
+        {
+            var sql = @"
+    SELECT
+        C.Id,
+        C.Title,
+        C.Description,
+        C.BadgeLabel,
+        C.Price,
+        C.UserId,
+        U.FirstName + ' ' + U.LastName AS CourseCreatedBy,
+        C.Category,
+        C.Status,
+        C.IsPublic,
+
+        F.Id,
+        F.EntityId,
+        F.FileId,
+        F.FileName,
+        F.FilePath,
+        F.FileType,
+        F.AppModule
+
+    FROM Courses C
+    INNER JOIN Users U ON C.UserId = U.Id
+
+    OUTER APPLY
+    (
+        SELECT TOP 1 *
+        FROM AppFiles
+        WHERE EntityId = C.Id
+        AND AppModule = 4
+        ORDER BY CreatedAt, Id
+    ) F
+
+    WHERE C.Status = @Status
+    AND C.IsPublic = 1;
+    ";
+
+            using var connection = context.Database.GetDbConnection();
+
+            var courses = new Dictionary<Guid, CourseResponse>();
+
+            await connection.QueryAsync<CourseResponse, AppFileResponse, CourseResponse>(
+                sql,
+                (course, image) =>
+                {
+                    if (!courses.TryGetValue(course.Id, out var existingCourse))
+                    {
+                        existingCourse = course;
+                        existingCourse.Images = new List<AppFileResponse>();
+                        courses.Add(course.Id, existingCourse);
+                    }
+
+                    if (image != null && image.Id != Guid.Empty)
+                        existingCourse.Images.Add(image);
+
+                    return existingCourse;
+                },
+                new
+                {
+                    Status = (byte)CourseStatus.Approved
+                },
+                splitOn: "Id"
+            );
+
+            return courses.Values.ToList();
         }
     }
 }

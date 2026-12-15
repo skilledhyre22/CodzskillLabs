@@ -38,35 +38,40 @@ import ResetPasswordPage from "./modules/auth/ResetPassword";
 import GetTrainerProfile from "./pages/trainer/GetTrainerProfile";
 import GetCandidateProfile from "./pages/candidate/GetCandidateProfile";
 import GetCourses from "./shared/components/course/GetCourses";
-import Navbar from "./shared/components/Navbar/Navbar";
 import JoinPage from "./shared/components/JoinPage.tsx/JoinPage";
+import DashboardLayout from "./shared/layouts/DashboardLayout";
+import { PublicLayout } from "./shared/layouts/PublicLayout";
 
 export const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <Navbar />
+   
+  <BrowserRouter>
+    <Routes>
 
-      <Routes>
+      {/* Public Pages */}
+      <Route element={<PublicLayout />}>
         <Route path="/" element={<GetCourses />} />
-
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/community" element={<JoinPage />} />
+        <Route path="/trainer-apply" element={<TrainerApply />} />
+        <Route path="/get-course" element={<GetCourses />} />
+      </Route>
 
+      {/* Dashboard Pages */}
+      <Route element={<DashboardLayout />}>
         <Route path="/candidate-profile" element={<CandidateProfile />} />
         <Route path="/update-candidate-profile" element={<UpdateProfile />} />
         <Route path="/learner-dashboardPage" element={<LearnerDashBoardPage />} />
         <Route path="/superadmin-dashboardPage" element={<SuperAdminDashboard />} />
-
         <Route path="/trainer-dashboardPage" element={<TrainerDashboard />} />
 
         <Route path="/get-all-users" element={<GetAllUsers />} />
         <Route path="/user/:id" element={<ViewUserDetails />} />
         <Route path="/update-user/:id" element={<UpdateUser />} />
 
-        <Route path="/trainer-apply" element={<TrainerApply />} />
         <Route path="/trainer-profile" element={<GetTrainerProfile />} />
         <Route path="/get-all-trainers" element={<GetAllTrainers />} />
         <Route path="/trainer/:id" element={<GetTrainerDetails />} />
@@ -97,9 +102,10 @@ export const App: React.FC = () => {
         <Route path="/get-user-permission" element={<GetAllUserPermissions />} />
 
         <Route path="/get-candidate-profile" element={<GetCandidateProfile />} />
-        <Route path="/get-course" element={<GetCourses />} />
-      </Routes>
-    </BrowserRouter>
+      </Route>
+
+    </Routes>
+  </BrowserRouter>
   );
 };
 

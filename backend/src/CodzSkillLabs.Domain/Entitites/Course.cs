@@ -24,6 +24,10 @@ namespace CodzSkillLabs.Domain.Entitites
             public string? BadgeLabel { get; set; }
 
             public CourseStatus Status { get; set; } = CourseStatus.Pending;
-        }
+
+            public bool IsPublic { get; set; } = false;
+
+
+    }
     }
 

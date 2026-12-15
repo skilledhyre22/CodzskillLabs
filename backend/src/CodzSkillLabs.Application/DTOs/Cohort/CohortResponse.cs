@@ -29,5 +29,19 @@ namespace CodzSkillLabs.Application.DTOs.Cohort
 
             public CohortStatus Status { get; set; }
         }
+
+    public class CohortTrainerResponse
+    {
+        public Guid CohortId { get; set; }
+        public string CohortName { get; set; } = string.Empty;
+        public Guid? TrainerId { get; set; }
+        public string? TrainerName { get; set; }
+        public string? TrainerEmail { get; set; }
+        public string? PrimarySkill { get; set; }
+        public int? YearsOfExperience { get; set; }
+        public string? Designation { get; set; }
+        public string? Bio { get; set; }
+        public string? FilePath { get; set; }
     }
+}
 

@@ -57,3 +57,12 @@ export const searchCourses=async(name:string):Promise<Result<CourseResponse[]>>=
 export const filterCourse=async(price:number):Promise<Result<CourseResponse[]>>=>{
     return (await apiClient.get<Result<CourseResponse[]>>(`course/filter-course/?price=${price}`))?.data;
 }
+
+
+export const getPublicCourses=async():Promise<Result<CourseResponse[]>>=>{
+return (await apiClient.get<Result<CourseResponse[]>>("course/public-courses")).data
+}
+
+export const toggleCourse=async(id:string):Promise<Result<boolean>>=>{
+return (await apiClient.put<Result<boolean>>("course/toggle-public/"+id)).data
+}

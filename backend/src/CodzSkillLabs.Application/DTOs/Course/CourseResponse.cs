@@ -20,6 +20,7 @@ namespace CodzSkillLabs.Application.DTOs.Course
         public CourseCategory Category { get; set; }
         public CourseStatus Status { get; set; }
 
+        public bool IsPublic { get; set; }
 
         public List<AppFileResponse> Images { get; set; } = new(); 
 

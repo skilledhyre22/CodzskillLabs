@@ -18,6 +18,8 @@ namespace CodzSkillLabs.Domain.Entitites
             public string PrimarySkill { get; set; } = string.Empty;
 
             public int YearsOfExperience { get; set; }
+            public string? Designation { get; set; }
+            public string? Bio { get; set; }
 
         }
     }

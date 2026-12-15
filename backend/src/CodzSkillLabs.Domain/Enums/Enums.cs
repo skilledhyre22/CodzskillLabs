@@ -26,7 +26,9 @@ namespace CodzSkillLabs.Domain.Enums
         Published = 2,
         Ongoing = 3,
         Completed = 4,
-        Cancelled = 5
+        Cancelled = 5,
+        Pending=6,
+        Rejected=7
     }
     public enum AppModule : byte
     {

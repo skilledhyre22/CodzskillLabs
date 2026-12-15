@@ -16,6 +16,13 @@ namespace CodzSkillLabs.Domain.Entitites
 
         public string Name { get; set; } = string.Empty;
 
+        public Guid? TrainerId {  get; set; }
+
+        [ForeignKey(nameof(TrainerId))]
+
+        public Trainer? Trainer { get; set; }
+
+
         public string? Overview { get; set; }
 
         public DateTime StartDate { get; set; }
