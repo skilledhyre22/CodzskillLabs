@@ -1,9 +1,11 @@
-﻿using CodzSkillLabs.Application.DTOs.Cohort;
+﻿
+using CodzSkillLabs.Application.DTOs.Cohort;
 using CodzSkillLabs.Application.DTOs.Trainer;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.AssignTrainerToCohort;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.ChangeCohortTrainer;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.CreateCohort;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.RemoveTrainerFromCohort;
+using CodzSkillLabs.Application.Features.Cohorts.Commands.ToggleCohortVisibility;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.UpdateCohort;
 using CodzSkillLabs.Application.Features.Cohorts.Commands.UpdateCohortSatus;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetAllCohorts;
@@ -11,11 +13,11 @@ using CodzSkillLabs.Application.Features.Cohorts.Queries.GetCohortByCourseId;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetCohortById;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetCohortBySpecificUser;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetCohortTrainer;
+using CodzSkillLabs.Application.Features.Cohorts.Queries.GetPublicCohorts;
 using CodzSkillLabs.Application.Features.Cohorts.Queries.GetPublishedCohorts;
 using CodzSkillLabs.Application.Utility;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CodzSkillLabs.API.EndPoints
@@ -25,26 +27,31 @@ namespace CodzSkillLabs.API.EndPoints
     [ApiController]
     public class CohortController(ISender sender) : ControllerBase
     {
-       [HttpPost("create-cohort")]
-        public async Task<Result<CohortResponse>> CreateCohort(CohortRequest model)
+        [HttpPost("create-cohort")]
+        public async Task<Result<CohortResponse>> CreateCohort(
+            [FromBody] CohortRequest model)
         {
             return await sender.Send(new CreateCohortCommand(model));
         }
 
         [HttpPut("update-cohort/{id:guid}")]
-        public async Task<Result<CohortResponse>> UpdateCohort(Guid id,[FromBody] CohortUpdateRequest model)
+        public async Task<Result<CohortResponse>> UpdateCohort(
+            Guid id,
+            [FromBody] CohortUpdateRequest model)
         {
             return await sender.Send(new UpdateCohortCommand(model));
         }
 
         [HttpPut("update-status/{id:guid}")]
-        public async Task<Result<CohortResponse>> UpdateCohortStatus(Guid id,[FromBody] CohortUpdateStatus model)
+        public async Task<Result<CohortResponse>> UpdateCohortStatus(
+            Guid id,
+            [FromBody] CohortUpdateStatus model)
         {
             return await sender.Send(new UpdateCohortStatusCommand(model));
         }
 
         [HttpGet("all-cohorts")]
-        public async Task<Result<IEnumerable<CohortResponse>>> GetALLCohorts()
+        public async Task<Result<IEnumerable<CohortResponse>>> GetAllCohorts()
         {
             return await sender.Send(new GetAllCohortsQuery());
         }
@@ -73,35 +80,46 @@ namespace CodzSkillLabs.API.EndPoints
             return await sender.Send(new GetPublishedCohortsQuery());
         }
 
-
-        [HttpGet("get-cohort-trainer")]
-        public async Task<Result<CohortTrainerResponse>> Handle(GetCohortTrainerQuery request,CancellationToken cancellationToken)
+        [HttpGet("get-cohort-trainer/{cohortId:guid}")]
+        public async Task<Result<CohortTrainerResponse>> GetCohortTrainer(Guid cohortId)
         {
-            return await sender.Send(new GetCohortTrainerQuery(request.cohortId));
+            return await sender.Send(new GetCohortTrainerQuery(cohortId));
+           
         }
 
         [HttpPost("assign-trainer-to-cohort")]
-        public async Task<Result<AssignTrainerResponse>> Handle(
-            AssignTrainerToCohortCommand request,
-            CancellationToken cancellationToken)
+        public async Task<Result<AssignTrainerResponse>> AssignTrainerToCohort(
+            [FromBody] AssignTrainerToCohortCommand request)
         {
-            return await sender.Send(new AssignTrainerToCohortCommand(request.cohortId, request.trainerId));
+            return await sender.Send(request);
         }
 
         [HttpPut("change-trainer-to-cohort")]
-        public async Task<Result<AssignTrainerResponse>> Handle(
-            ChangeCohortTrainerCommand request,
-            CancellationToken cancellationToken)
+        public async Task<Result<AssignTrainerResponse>> ChangeCohortTrainer(
+            [FromBody] ChangeCohortTrainerCommand request)
         {
-            return await sender.Send(new ChangeCohortTrainerCommand(request.cohortId, request.trainerId));
+            return await sender.Send(request);
         }
 
-        [HttpDelete("remove-trainer-to-cohort")]
-        public async Task<Result<AssignTrainerResponse>> Handle(
-            RemoveTrainerFromCohortCommand request,
-            CancellationToken cancellationToken)
+        [HttpDelete("remove-trainer-from-cohort/{cohortId:guid}")]
+        public async Task<Result<AssignTrainerResponse>> RemoveTrainerFromCohort(Guid cohortId)
         {
-            return await sender.Send(new RemoveTrainerFromCohortCommand(request.cohortId));
+            return await sender.Send(new RemoveTrainerFromCohortCommand(cohortId));
+            ;
+        }
+
+        [HttpPut("toggle-cohort-visibility/{cohortId:guid}")]
+        public async Task<Result<bool>> ToggleCohortVisibility(Guid cohortId)
+        {
+            return await sender.Send(new ToggleCohortVisibilityCommand(cohortId));
+            
+        }
+
+        [AllowAnonymous]
+        [HttpGet("get-public-cohorts")]
+        public async Task<Result<IEnumerable<CohortResponse>>> GetPublicCohorts()
+        {
+            return await sender.Send(new GetPublicCohortsQuery());
         }
     }
 }

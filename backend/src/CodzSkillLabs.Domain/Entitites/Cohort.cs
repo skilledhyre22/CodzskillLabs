@@ -36,5 +36,9 @@ namespace CodzSkillLabs.Domain.Entitites
         public int Capacity { get; set; }
 
         public CohortStatus Status { get; set; } = CohortStatus.Draft;
+
+        public bool IsPublic { get; set; } = false;
+
+        public string? Syllabus { get; set; }
     }
 }

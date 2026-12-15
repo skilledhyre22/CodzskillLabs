@@ -26,4 +26,8 @@
     <ProjectReference Include="..\CodzSkillLabs.InfraStructure\CodzSkillLabs.InfraStructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\images\" />
+  </ItemGroup>
+
 </Project>

@@ -28,7 +28,12 @@ namespace CodzSkillLabs.Application.DTOs.Cohort
             public int Capacity { get; set; }
 
             public CohortStatus Status { get; set; }
-        }
+
+        public bool IsPublic { get; set; }
+
+        public string? FilePath { get; set; }
+
+    }
 
     public class CohortTrainerResponse
     {

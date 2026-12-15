@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.AspNetCore.Http;
 
 namespace CodzSkillLabs.Application.DTOs.Cohort
 {
@@ -21,6 +22,8 @@ namespace CodzSkillLabs.Application.DTOs.Cohort
         public int ClassesPerWeek { get; set; }
 
         public int Capacity { get; set; }
+
+        public IFormFile? file {  get; set; }
 
     }
 }
