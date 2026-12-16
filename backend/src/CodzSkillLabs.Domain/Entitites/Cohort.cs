@@ -39,6 +39,5 @@ namespace CodzSkillLabs.Domain.Entitites
 
         public bool IsPublic { get; set; } = false;
 
-        public string? Syllabus { get; set; }
     }
 }

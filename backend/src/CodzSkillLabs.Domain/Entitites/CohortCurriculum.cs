@@ -13,7 +13,7 @@ namespace CodzSkillLabs.Domain.Entitites
         [ForeignKey(nameof(CohortId))]
         public Cohort Cohort { get; set; } = null!;
 
-        public int WeekNumber { get; set; }
+        public string WeekNumber { get; set; } = string.Empty;
 
         public string Title { get; set; } = string.Empty;
 

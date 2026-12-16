@@ -254,15 +254,16 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             return result;
         }
 
-        public async Task<IEnumerable<CohortResponse>> GetPublicCohorts()
+        public async Task<IEnumerable<CohortResponse>> GetPublicCohorts(Guid courseId)
         {
             var result = await (
                 from ct in context.Cohorts
                 join c in context.Courses
                 on ct.CourseId equals c.Id
-                where ct.Status == CohortStatus.Published 
-                && ct.IsPublic==true
-                && c.Status==CourseStatus.Approved
+                where ct.CourseId == courseId
+                && ct.Status == CohortStatus.Published
+                && ct.IsPublic == true
+                && c.Status == CourseStatus.Approved
                 select new CohortResponse
                 {
                     Id = ct.Id,
@@ -276,7 +277,7 @@ namespace CodzSkillLabs.InfraStructure.Repositories
                     ClassesPerWeek = ct.ClassesPerWeek,
                     Capacity = ct.Capacity,
                     Status = ct.Status,
-                    IsPublic=ct.IsPublic,
+                    IsPublic = ct.IsPublic,
                     FilePath = context.AppFiles
                         .Where(x => x.EntityId == ct.Id &&
                                     x.AppModule == AppModule.Cohort)

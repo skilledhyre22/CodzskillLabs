@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+﻿using AutoMapper;
 using CodzSkillLabs.Application.DTOs.Syallabus;
 using CodzSkillLabs.Application.Features.Syallabus.Commands.UpdateSyallabus;
 using CodzSkillLabs.Application.Interfaces.IRepository;
@@ -8,7 +8,9 @@ using MediatR;
 
 public class UpdateSyllabusHandler(
     ICohortRepository cohortRepository,
-    IUnitOfWork unitOfWork
+    ISyallabusRepository syllabusRepository,
+    IUnitOfWork unitOfWork,
+    IMapper mapper
 ) : IRequestHandler<UpdateSyllabusCommand, Result<SyllabusResponse>>
 {
     public async Task<Result<SyllabusResponse>> Handle(
@@ -22,44 +24,31 @@ public class UpdateSyllabusHandler(
             return Result<SyllabusResponse>.Failure("Cohort not found", 404);
         }
 
-        if (string.IsNullOrEmpty(cohort.Syllabus))
+        var syllabus = await syllabusRepository.GetByCohortIdAsync(
+            request.cohortId);
+
+        if (syllabus is null)
         {
             return Result<SyllabusResponse>.Failure("Syllabus not found", 404);
         }
 
-        cohort.Syllabus = JsonSerializer.Serialize(request.model);
+        mapper.Map(request.model, syllabus);
 
-        await cohortRepository.UpdateAsync(cohort);
+        await syllabusRepository.UpdateAsync(syllabus);
 
         var result = await unitOfWork.SaveChangesAsync();
 
         if (result <= 0)
         {
-            return Result<SyllabusResponse>.Failure("Failed to update syllabus", 400);
+            return Result<SyllabusResponse>.Failure(
+                "Failed to update syllabus", 400);
         }
 
-        var response = new SyllabusResponse
-        {
-            CohortId = cohort.Id,
-            CourseOverview = request.model.CourseOverview,
-            DurationWeeks = request.model.DurationWeeks,
-            LearningHours = request.model.LearningHours,
-            TargetAudience = request.model.TargetAudience,
-            Prerequisites = request.model.Prerequisites,
-            Modules = request.model.Modules,
-            WeeklyStructure = request.model.WeeklyStructure,
-            CapstoneProjects = request.model.CapstoneProjects,
-            CareerSupport = request.model.CareerSupport,
-            DeliveryModel = request.model.DeliveryModel,
-            ContactEmail = request.model.ContactEmail,
-            ContactNumber = request.model.ContactNumber,
-            Website = request.model.Website
-        };
+        var response = mapper.Map<SyllabusResponse>(syllabus);
 
         return Result<SyllabusResponse>.Success(
             response,
             "Syllabus updated successfully",
-            200
-        );
+            200);
     }
 }

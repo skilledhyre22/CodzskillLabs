@@ -42,7 +42,7 @@ public class CohortSyallabusController(ISender sender) : ControllerBase
         return await sender.Send(new DeleteSyllabusCommand(cohortId));
     }
 
-    [HttpGet("download-syllabus/{id:guid}")]
+    [HttpGet("download-syallabus/{id:guid}")]
     public async Task<IActionResult> DownloadSyllabus(Guid id)
     {
         var result = await sender.Send(new DownloadSyallabusQuery(id));

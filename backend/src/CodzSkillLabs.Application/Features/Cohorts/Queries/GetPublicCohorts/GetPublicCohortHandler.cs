@@ -16,7 +16,7 @@ namespace CodzSkillLabs.Application.Features.Cohorts.Queries.GetPublicCohorts
             GetPublicCohortsQuery request,
             CancellationToken cancellationToken)
         {
-            var cohorts = await cohortRepository.GetPublicCohorts();
+            var cohorts = await cohortRepository.GetPublicCohorts(request.courseId);
 
             if (!cohorts.Any())
             {

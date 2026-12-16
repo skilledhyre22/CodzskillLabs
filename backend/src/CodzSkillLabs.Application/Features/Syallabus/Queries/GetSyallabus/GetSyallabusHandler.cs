@@ -1,17 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using AutoMapper;
+using CodzSkillLabs.Application.DTOs.Syallabus;
+using CodzSkillLabs.Application.Interfaces.IRepository;
+using CodzSkillLabs.Application.Utility;
+using MediatR;
 
 namespace CodzSkillLabs.Application.Features.Syallabus.Queries.GetSyallabus
 {
-    using System.Text.Json;
-    using CodzSkillLabs.Application.DTOs.Syallabus;
-    using CodzSkillLabs.Application.Interfaces.IRepository;
-    using CodzSkillLabs.Application.Utility;
-    using MediatR;
-
     public class GetSyllabusHandler(
-        ICohortRepository cohortRepository
+        ICohortRepository cohortRepository,
+        ISyallabusRepository syllabusRepository,
+        IMapper mapper
     ) : IRequestHandler<GetSyllabusQuery, Result<SyllabusResponse>>
     {
         public async Task<Result<SyllabusResponse>> Handle(
@@ -22,30 +20,25 @@ namespace CodzSkillLabs.Application.Features.Syallabus.Queries.GetSyallabus
 
             if (cohort is null)
             {
-                return Result<SyllabusResponse>.Failure("Cohort not found", 404);
+                return Result<SyllabusResponse>.Failure(
+                    "Cohort not found", 404);
             }
 
-            if (string.IsNullOrEmpty(cohort.Syllabus))
+            var syllabus = await syllabusRepository.GetByCohortIdAsync(
+                request.cohortId);
+
+            if (syllabus is null)
             {
-                return Result<SyllabusResponse>.Failure("Syllabus not found", 404);
+                return Result<SyllabusResponse>.Failure(
+                    "Syllabus not found", 404);
             }
 
-            var response = JsonSerializer.Deserialize<SyllabusResponse>(
-                cohort.Syllabus
-            );
-
-            if (response is null)
-            {
-                return Result<SyllabusResponse>.Failure("Invalid syllabus data", 400);
-            }
-
-            response.CohortId = cohort.Id;
+            var response = mapper.Map<SyllabusResponse>(syllabus);
 
             return Result<SyllabusResponse>.Success(
                 response,
                 "Syllabus fetched successfully",
-                200
-            );
+                200);
         }
     }
 }

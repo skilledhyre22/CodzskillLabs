@@ -37,10 +37,30 @@ import ForgotPasswordPage from "./modules/auth/ForgotPassword";
 import ResetPasswordPage from "./modules/auth/ResetPassword";
 import GetTrainerProfile from "./pages/trainer/GetTrainerProfile";
 import GetCandidateProfile from "./pages/candidate/GetCandidateProfile";
-import GetCourses from "./shared/components/course/GetCourses";
+import GetCourses from "./shared/components/course/GetPublicCourses";
 import JoinPage from "./shared/components/JoinPage.tsx/JoinPage";
 import DashboardLayout from "./shared/layouts/DashboardLayout";
 import { PublicLayout } from "./shared/layouts/PublicLayout";
+import CreateCohortCurriculum from "./pages/cohortCurriculum/CreateCohortCurriculum";
+import GetAllCohortCurriculums from "./pages/cohortCurriculum/GetAllCohortCurriculums";
+import UpdateCohortCurriculum from "./pages/cohortCurriculum/UpdateCohortCurriculum";
+import CreateCohortSchedule from "./pages/cohortSchedule/CreateCohortSchedule";
+import GetAllCohortSchedule from "./pages/cohortSchedule/GetAllCohortSchdeule";
+import UpdateCohortSchedule from "./pages/cohortSchedule/UpdateCohortSchedule";
+import CreateCohortProject from "./pages/cohortProject/CreateCohortProject";
+import GetAllCohortProjects from "./pages/cohortProject/GetAllCohortProject";
+import UpdateCohortProject from "./pages/cohortProject/UpdateCohortProject";
+import CreateCohortFaq from "./pages/cohortFaq/CreateCohortFaq";
+import GetAllCohortFaqs from "./pages/cohortFaq/GetAllCohortFaq";
+import UpdateCohortFaq from "./pages/cohortFaq/UpdateCohortFaq";
+import GetPublicCourses from "./shared/components/course/GetPublicCourses";
+import CreateSyllabus from "./pages/syallabus/CreateSyallabus";
+import GetSyllabus from "./pages/syallabus/GetSyallabus";
+import UpdateSyllabus from "./pages/syallabus/UpdateSyallabus";
+import GetCohortTrainer from "./shared/components/cohort/GetCohortTrainer";
+import AssignTrainerToCohort from "./pages/cohort/AssignTrainerToCohort";
+import ChangeCohortTrainer from "./pages/cohort/ChangeCohortTrainer";
+import RemoveTrainerFromCohort from "./pages/cohort/RemoveTrainerFromCohort";
 
 export const App: React.FC = () => {
   return (
@@ -57,7 +77,7 @@ export const App: React.FC = () => {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/community" element={<JoinPage />} />
         <Route path="/trainer-apply" element={<TrainerApply />} />
-        <Route path="/get-course" element={<GetCourses />} />
+        <Route path="/get-course" element={<GetPublicCourses />} />
       </Route>
 
       {/* Dashboard Pages */}
@@ -102,6 +122,63 @@ export const App: React.FC = () => {
         <Route path="/get-user-permission" element={<GetAllUserPermissions />} />
 
         <Route path="/get-candidate-profile" element={<GetCandidateProfile />} />
+       
+        {/* Cohort Curriculum */}
+      <Route path="/create-cohort-curriculum" element={<CreateCohortCurriculum />} />
+      <Route path="/cohort-curriculums" element={<GetAllCohortCurriculums />} />
+      <Route path="/update-cohort-curriculum/:id" element={<UpdateCohortCurriculum />} />
+
+      {/* Cohort Schedule */}
+      <Route path="/create-cohort-schedule" element={<CreateCohortSchedule />} />
+      <Route path="/cohort-schedules" element={<GetAllCohortSchedule />} />
+      <Route path="/update-cohort-schedule/:id" element={<UpdateCohortSchedule />} />
+
+      {/* Cohort Project */}
+      <Route path="/create-cohort-project" element={<CreateCohortProject />} />
+      <Route path="/cohort-projects" element={<GetAllCohortProjects />} />
+      <Route path="/update-cohort-project/:id" element={<UpdateCohortProject />} />
+
+      {/* Cohort FAQ */}
+      <Route path="/create-cohort-faq" element={<CreateCohortFaq />} />
+      <Route path="/cohort-faqs" element={<GetAllCohortFaqs />} />
+      <Route path="/update-cohort-faq/:id" element={<UpdateCohortFaq />} />
+
+      <Route
+  path="/create-syallabus"
+  element={<CreateSyllabus />}
+/>
+
+<Route
+  path="/syallabus"
+  element={<GetSyllabus />}
+/>
+
+<Route
+  path="/update-syallabus/:id"
+  element={<UpdateSyllabus />}
+/>
+
+<Route
+  path="/cohort-trainer/:cohortId"
+  element={<GetCohortTrainer />}
+/>
+
+<Route
+  path="/assign-trainer-to-cohort"
+  element={<AssignTrainerToCohort />}
+/>
+
+{/* Change Cohort Trainer */}
+<Route
+  path="/change-cohort-trainer"
+  element={<ChangeCohortTrainer />}
+/>
+
+{/* Remove Cohort Trainer */}
+<Route
+  path="/remove-cohort-trainer"
+  element={<RemoveTrainerFromCohort />}
+/>
       </Route>
 
     </Routes>

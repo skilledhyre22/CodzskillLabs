@@ -11,7 +11,7 @@ namespace CodzSkillLabs.API.EndPoints
     public class CohortCurriculumController(ICohortCurriculumService cohortCurriculumService) : ControllerBase
     {
         [HttpPost("add-cohort-curriculum")]
-        public async Task<Result<CohortCurriculumResponse>> AddCohortCurriculum(CohortCurriculumRequest model)
+        public async Task<Result<CohortCurriculumResponse>> AddCohortCurriculum([FromBody]CohortCurriculumRequest model)
         {
             return await cohortCurriculumService.AddCohortCurriculum(model);
         }

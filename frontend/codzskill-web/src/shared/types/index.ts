@@ -113,6 +113,8 @@ export interface TrainerRequest
   password:string,
   yearsOfExperience:number,
   primarySkill:string,
+  bio?:string,
+  designation?:string
 
 }
 
@@ -121,6 +123,8 @@ export interface TrainerUpdateRequest
   id:string,
   yearsOfExperience:number,
   primarySkill:string,
+  bio?:string,
+  designation?:string
 
 }
 
@@ -134,6 +138,8 @@ export interface TrainerResponse
   yearsOfExperience:number,
   role:string,
   createdAt:Date,
+  bio?:string,
+  designation?:string
   filePath?:string
 }
 
@@ -163,6 +169,20 @@ export interface CourseResponse
   isPublic:boolean,
   images:AppFileResponse[]
 }
+
+export interface CohortTrainerResponse {
+  cohortId: string;
+  cohortName: string;
+  trainerId: string | null;
+  trainerName: string | null;
+  trainerEmail: string | null;
+  primarySkill: string | null;
+  yearsOfExperience: number | null;
+  designation: string | null;
+  bio: string | null;
+  filePath: string | null;
+}
+
 export interface CourseUpdateRequest
 {
   id:string,
@@ -188,7 +208,7 @@ export interface CohortRequest
   endDate:Date,
   durationWeeks:number,
   classesPerWeek:number,
-  capacity:number
+  capacity:number,
 }
 
 export interface CohortResponse
@@ -203,7 +223,9 @@ export interface CohortResponse
   durationWeeks:number,
   classesPerWeek:number,
   capacity:number,
-  status:CohortStatus
+  status:CohortStatus,
+  isPublic:boolean,
+  filePath?:string
 }
 
 export interface CohortUpdateRequest
@@ -366,4 +388,154 @@ export interface CandidateResponse
   email:string,
   createdAt:Date,
   filePath?:string
+}
+
+export interface CohortCurriculumRequest
+{
+    cohortId:string,
+    weekNumber:string,
+    title:string,
+    description:string
+}
+
+export interface CohortCurriculumResponse
+{
+    id:string,
+    weekNumber:string,
+    title:string,
+    description:string
+}
+
+export interface CohortCurriculumUpdateRequest
+{
+    id:string,
+    weekNumber:string,
+    title:string,
+    description:string
+}
+
+export interface CohortScheduleRequest
+{
+  cohortId:string,
+  day:string,
+  title:string,
+    startTime: string;
+  endTime: string;
+}
+
+export interface CohortScheduleResponse
+{
+  id:string,
+  day:string,
+  title:string,
+    startTime: string;
+  endTime: string;
+}
+
+export interface CohortScheduleUpdateRequest
+{
+  id:string,
+  day:string,
+  title:string,
+    startTime: string;
+  endTime: string
+}
+
+export interface CohortProjectRequest
+{
+  cohortId:string,
+  title:string,
+  description:string,
+  technologies?:string
+}
+
+export interface CohortProjectResponse
+{
+  id:string,
+  title:string,
+  description:string,
+  technologies?:string
+}
+
+export interface CohortProjectUpdateRequest
+{
+  id:string,
+  title:string,
+  description:string,
+  technologies?:string
+}
+
+export interface CohortFaqRequest
+{
+   cohortId:string,
+   question:string,
+   answer:string
+}
+
+
+export interface CohortFaqResponse
+{
+   id:string,
+   question:string,
+   answer:string
+}
+
+export interface CohortFaqUpdateRequest
+{
+   id:string,
+   question:string,
+   answer:string
+}
+
+export interface AssignTrainerResponse {
+  cohortId: string;
+  cohortName: string;
+  trainerId: string;
+  trainerName: string;
+  trainerEmail: string;
+  primarySkill: string;
+  yearsOfExperience: number;
+  designation?: string | null;
+  bio?: string | null;
+}
+
+export interface AssignTrainerToCohortRequest {
+  cohortId: string;
+  trainerId: string;
+}
+
+export interface ChangeCohortTrainerRequest {
+  cohortId: string;
+  trainerId: string;
+}
+
+export interface SyllabusTopicRequest {
+  title: string;
+  subtopics: string[];
+}
+
+export interface SyllabusModuleRequest {
+  moduleName: string;
+  topics: SyllabusTopicRequest[];
+}
+
+export interface SyllabusRequest {
+  courseOverview: string;
+  durationWeeks: number;
+  learningHours: number;
+  targetAudience: string;
+  prerequisites: string;
+  modules: SyllabusModuleRequest[];
+  weeklyStructure: string;
+  capstoneProjects: string;
+  careerSupport: string;
+  deliveryModel: string;
+  contactEmail: string;
+  contactNumber: string;
+  website: string;
+}
+
+export interface SyllabusResponse extends SyllabusRequest {
+  id: string;
+  cohortId: string;
 }

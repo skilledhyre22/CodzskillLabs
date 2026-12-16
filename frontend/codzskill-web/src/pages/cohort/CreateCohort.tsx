@@ -7,6 +7,7 @@ import type { CohortRequest, CourseResponse } from "../../shared/types";
 import { createCohort } from "../../shared/services/cohortService";
 import { getAllCourses } from "../../shared/services/courseService";
 
+
 const CreateCohort = () => {
     const [courses, setCourses] = useState<CourseResponse[]>([]);
 
@@ -28,13 +29,17 @@ const CreateCohort = () => {
         }
     };
 
+    
+
     const submit = async (model: CohortRequest) => {
         const response = await createCohort(model);
-
+        
+       
         if (response.isSuccess) {
             toast.success(response.message);
             reset();
         }
+        
         else {
             toast.error(response.problemDetails?.title);
         }

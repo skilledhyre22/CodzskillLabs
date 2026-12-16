@@ -5,7 +5,6 @@ using System.Text;
 namespace CodzSkillLabs.Application.Features.Syallabus.Commands.UpdateSyallabus
 {
     using CodzSkillLabs.Application.DTOs.Syallabus;
-    using CodzSkillLabs.Application.DTOs.Syllabus;
     using CodzSkillLabs.Application.Utility;
     using MediatR;
 

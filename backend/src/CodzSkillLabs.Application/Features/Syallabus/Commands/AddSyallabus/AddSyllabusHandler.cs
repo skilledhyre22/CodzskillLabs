@@ -1,19 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using AutoMapper;
+using CodzSkillLabs.Application.DTOs.Syallabus;
+using CodzSkillLabs.Application.Interfaces.IRepository;
+using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
+using CodzSkillLabs.Application.Utility;
+using CodzSkillLabs.Domain.Entitites;
+using CodzSkillLabs.Domain.Entitites.CodzSkillLabs.Domain.Entitites;
+using MediatR;
 
 namespace CodzSkillLabs.Application.Features.Syallabus.Commands.AddSyallabus
 {
-    using System.Text.Json;
-    using AutoMapper;
-    using CodzSkillLabs.Application.DTOs.Syallabus;
-    using CodzSkillLabs.Application.Interfaces.IRepository;
-    using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
-    using CodzSkillLabs.Application.Utility;
-    using MediatR;
-
     public class AddSyllabusCommandHandler(
         ICohortRepository cohortRepository,
+        ISyallabusRepository syllabusRepository,
         IUnitOfWork unitOfWork,
         IMapper mapper
     ) : IRequestHandler<AddSyllabusCommand, Result<SyllabusResponse>>
@@ -29,26 +27,35 @@ namespace CodzSkillLabs.Application.Features.Syallabus.Commands.AddSyallabus
                 return Result<SyllabusResponse>.Failure("Cohort not found", 404);
             }
 
-            if (!string.IsNullOrEmpty(cohort.Syllabus))
+            var existingSyllabus = await syllabusRepository
+                .GetByCohortIdAsync(request.cohortId);
+
+            if (existingSyllabus is not null)
             {
-                return Result<SyllabusResponse>.Failure("Syllabus already exists", 400);
+                return Result<SyllabusResponse>.Failure(
+                    "Syllabus already exists", 400);
             }
 
-            cohort.Syllabus = JsonSerializer.Serialize(request.model);
+            var syllabus = mapper.Map<Syllabus>(request.model);
 
-            await cohortRepository.UpdateAsync(cohort);
+            syllabus.CohortId = cohort.Id;
+
+            await syllabusRepository.AddAsync(syllabus);
 
             var result = await unitOfWork.SaveChangesAsync();
 
             if (result <= 0)
             {
-                return Result<SyllabusResponse>.Failure("Failed to add syllabus", 400);
+                return Result<SyllabusResponse>.Failure(
+                    "Failed to add syllabus", 400);
             }
 
-            var response = mapper.Map<SyllabusResponse>(request.model);
-            response.CohortId = cohort.Id;
+            var response = mapper.Map<SyllabusResponse>(syllabus);
 
-            return Result<SyllabusResponse>.Success(response, "Syllabus added successfully", 200);
+            return Result<SyllabusResponse>.Success(
+                response,
+                "Syllabus added successfully",
+                200);
         }
     }
 }

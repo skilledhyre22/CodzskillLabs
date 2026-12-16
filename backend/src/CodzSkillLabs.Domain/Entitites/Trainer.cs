@@ -20,7 +20,6 @@ namespace CodzSkillLabs.Domain.Entitites
             public int YearsOfExperience { get; set; }
             public string? Designation { get; set; }
             public string? Bio { get; set; }
-
         }
     }
 

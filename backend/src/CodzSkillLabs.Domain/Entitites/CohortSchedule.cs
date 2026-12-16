@@ -17,6 +17,8 @@ namespace CodzSkillLabs.Domain.Entitites
 
         public string Title { get; set; } = string.Empty;
 
-        public string Time { get; set; } = string.Empty;
+        public TimeOnly StartTime { get; set; }
+
+        public TimeOnly EndTime { get; set; }
     }
 }

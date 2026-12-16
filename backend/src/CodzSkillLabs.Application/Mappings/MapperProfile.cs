@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json;
 using AutoMapper;
 using CodzSkillLabs.Application.DTOs.AppFile;
 using CodzSkillLabs.Application.DTOs.Auth;
@@ -15,10 +16,12 @@ using CodzSkillLabs.Application.DTOs.Permission;
 using CodzSkillLabs.Application.DTOs.RefreshToken;
 using CodzSkillLabs.Application.DTOs.Role;
 using CodzSkillLabs.Application.DTOs.RolePermission;
+using CodzSkillLabs.Application.DTOs.Syallabus;
 using CodzSkillLabs.Application.DTOs.Trainer;
 using CodzSkillLabs.Application.DTOs.UserPermission;
 using CodzSkillLabs.Application.Services;
 using CodzSkillLabs.Domain.Entitites;
+using CodzSkillLabs.Domain.Entitites.CodzSkillLabs.Domain.Entitites;
 
 namespace CodzSkillLabs.Application.Mappings
 {
@@ -162,4 +165,24 @@ namespace CodzSkillLabs.Application.Mappings
             CreateMap<CohortFAQResponse, CohortFAQ>().ReverseMap();
         }
     }
+
+    public class SyllabusProfile : Profile
+    {
+        public SyllabusProfile()
+        {
+            CreateMap<SyllabusRequest, Syllabus>()
+                .ForMember(dest => dest.Modules,
+                    opt => opt.MapFrom(src =>
+                        JsonSerializer.Serialize(src.Modules)));
+
+            CreateMap<Syllabus, SyllabusResponse>()
+      .ForMember(dest => dest.Modules,
+          opt => opt.MapFrom(src =>
+              string.IsNullOrWhiteSpace(src.Modules)
+                  ? new List<SyllabusModuleRequest>()
+                  : JsonSerializer.Deserialize<List<SyllabusModuleRequest>>(src.Modules)
+                      ?? new List<SyllabusModuleRequest>()));
+        }
+    }
+
 }

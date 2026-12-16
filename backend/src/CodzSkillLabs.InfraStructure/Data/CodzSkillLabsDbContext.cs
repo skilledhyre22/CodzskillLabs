@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using CodzSkillLabs.Domain.Entitites;
+using CodzSkillLabs.Domain.Entitites.CodzSkillLabs.Domain.Entitites;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
@@ -32,6 +33,8 @@ namespace CodzSkillLabs.InfraStructure.Data
         public DbSet<CohortProject> CohortProjects { get; set; }
         public DbSet<CohortSchedule> CohortSchedules { get; set; }
         public DbSet<CohortFAQ> CohortFAQs { get; set; }
+
+        public DbSet<Syllabus> Syllabuses { get; set; }
 
     }
 }

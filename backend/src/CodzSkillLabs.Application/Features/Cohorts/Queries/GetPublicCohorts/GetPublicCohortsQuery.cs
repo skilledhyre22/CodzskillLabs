@@ -7,7 +7,7 @@ using MediatR;
 
 namespace CodzSkillLabs.Application.Features.Cohorts.Queries.GetPublicCohorts
 {
-    public class GetPublicCohortsQuery:IRequest<Result<IEnumerable<CohortResponse>>>
+    public record GetPublicCohortsQuery(Guid courseId):IRequest<Result<IEnumerable<CohortResponse>>>
     {
     }
 }

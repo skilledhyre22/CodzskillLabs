@@ -12,8 +12,8 @@ using CodzSkillLabs.Application.Interfaces.TemplateRenderer;
 using CodzSkillLabs.Infrastructure.StorageService;
 using CodzSkillLabs.InfraStructure.Data;
 using CodzSkillLabs.InfraStructure.Identity;
-using CodzSkillLabs.InfraStructure.PdfService;
 using CodzSkillLabs.InfraStructure.Repositories;
+using CodzSkillLabs.InfraStructure.Services;
 using CodzSkillLabs.InfraStructure.TemplateRenderer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -57,7 +57,8 @@ namespace CodzSkillLabs.InfraStructure
             services.AddScoped<ICohortScheduleRepository, CohortScheduleRepository>();
             services.AddScoped<ICohortFaqRepository, CohortFaqRepository>();
             services.AddScoped<ICohortProjectRepository, CohortProjectRepository>();
-            services.AddScoped<IPdfService, PdfService.PdfService>();
+            services.AddScoped<IPdfService, PdfService>();
+            services.AddScoped<ISyallabusRepository, SyallabusRepository>();
             return services;
         }
     }

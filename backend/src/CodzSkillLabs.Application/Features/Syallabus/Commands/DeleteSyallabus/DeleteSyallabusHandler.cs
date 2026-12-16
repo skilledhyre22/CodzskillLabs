@@ -1,16 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using CodzSkillLabs.Application.Interfaces.IRepository;
+using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
+using CodzSkillLabs.Application.Utility;
+using MediatR;
 
 namespace CodzSkillLabs.Application.Features.Syallabus.Commands.DeleteSyallabus
 {
-    using CodzSkillLabs.Application.Interfaces.IRepository;
-    using CodzSkillLabs.Application.Interfaces.IUnitOfWork;
-    using CodzSkillLabs.Application.Utility;
-    using MediatR;
-
     public class DeleteSyllabusHandler(
         ICohortRepository cohortRepository,
+        ISyallabusRepository syllabusRepository,
         IUnitOfWork unitOfWork
     ) : IRequestHandler<DeleteSyllabusCommand, Result<bool>>
     {
@@ -25,14 +22,15 @@ namespace CodzSkillLabs.Application.Features.Syallabus.Commands.DeleteSyallabus
                 return Result<bool>.Failure("Cohort not found", 404);
             }
 
-            if (string.IsNullOrEmpty(cohort.Syllabus))
+            var syllabus = await syllabusRepository.GetByCohortIdAsync(
+                request.cohortId);
+
+            if (syllabus is null)
             {
                 return Result<bool>.Failure("Syllabus not found", 404);
             }
 
-            cohort.Syllabus = null;
-
-            await cohortRepository.UpdateAsync(cohort);
+            await syllabusRepository.DeleteAsync(syllabus);
 
             var result = await unitOfWork.SaveChangesAsync();
 
@@ -41,7 +39,10 @@ namespace CodzSkillLabs.Application.Features.Syallabus.Commands.DeleteSyallabus
                 return Result<bool>.Failure("Failed to delete syllabus", 400);
             }
 
-            return Result<bool>.Success(true, "Syllabus deleted successfully", 200);
+            return Result<bool>.Success(
+                true,
+                "Syllabus deleted successfully",
+                200);
         }
     }
 }

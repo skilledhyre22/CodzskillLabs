@@ -29,9 +29,9 @@ namespace CodzSkillLabs.Application.DTOs.Cohort
 
             public CohortStatus Status { get; set; }
 
-        public bool IsPublic { get; set; }
+           public bool IsPublic { get; set; }
 
-        public string? FilePath { get; set; }
+            public string? FilePath { get; set; }
 
     }
 
