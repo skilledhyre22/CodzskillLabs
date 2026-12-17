@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿
+using AutoMapper;
 using CodzSkillLabs.Application.DTOs.Syallabus;
 using CodzSkillLabs.Application.Interfaces.IRepository;
 using CodzSkillLabs.Application.Utility;
@@ -16,7 +17,8 @@ namespace CodzSkillLabs.Application.Features.Syallabus.Queries.GetSyallabus
             GetSyllabusQuery request,
             CancellationToken cancellationToken)
         {
-            var cohort = await cohortRepository.GetByIdAsync(request.cohortId);
+            var cohort = await cohortRepository.GetByIdAsync(
+                request.cohortId);
 
             if (cohort is null)
             {
@@ -30,7 +32,7 @@ namespace CodzSkillLabs.Application.Features.Syallabus.Queries.GetSyallabus
             if (syllabus is null)
             {
                 return Result<SyllabusResponse>.Failure(
-                    "Syllabus not found", 404);
+                    "No syllabus available for this cohort.", 404);
             }
 
             var response = mapper.Map<SyllabusResponse>(syllabus);

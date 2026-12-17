@@ -26,7 +26,6 @@ namespace CodzSkillLabs.API.EndPoints
         [HttpPost("create-course")]
         public async Task<Result<CourseResponse>> CreateCourse([FromBody] CourseRequest model)
         {
-            Console.WriteLine($"title,des {model.Title} {model.Description}");
             return await sender.Send(new CreateCourseCommand(model));
         }
 

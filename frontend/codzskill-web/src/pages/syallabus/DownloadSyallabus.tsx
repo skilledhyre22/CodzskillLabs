@@ -1,3 +1,4 @@
+
 import { toast } from "react-toastify";
 import { downloadSyllabus } from "../../shared/services/syallabusService";
 
@@ -6,6 +7,16 @@ export const DownloadSyllabusFile = async (cohortId: string) => {
 
   try {
     const pdf = await downloadSyllabus(cohortId);
+
+    if (!pdf || pdf.size === 0) {
+      toast.update(toastId, {
+        render: "No syllabus available for this cohort.",
+        type: "info",
+        isLoading: false,
+        autoClose: 3000,
+      });
+      return;
+    }
 
     const url = window.URL.createObjectURL(pdf);
     const link = document.createElement("a");
@@ -27,8 +38,8 @@ export const DownloadSyllabusFile = async (cohortId: string) => {
     });
   } catch {
     toast.update(toastId, {
-      render: "Failed to download syllabus.",
-      type: "error",
+      render: "No syllabus available for this cohort.",
+      type: "info",
       isLoading: false,
       autoClose: 3000,
     });

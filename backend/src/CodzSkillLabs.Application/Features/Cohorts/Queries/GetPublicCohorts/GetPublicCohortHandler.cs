@@ -12,6 +12,7 @@ namespace CodzSkillLabs.Application.Features.Cohorts.Queries.GetPublicCohorts
        ICohortRepository cohortRepository)
        : IRequestHandler<GetPublicCohortsQuery, Result<IEnumerable<CohortResponse>>>
     {
+
         public async Task<Result<IEnumerable<CohortResponse>>> Handle(
             GetPublicCohortsQuery request,
             CancellationToken cancellationToken)
@@ -20,8 +21,10 @@ namespace CodzSkillLabs.Application.Features.Cohorts.Queries.GetPublicCohorts
 
             if (!cohorts.Any())
             {
-                return Result<IEnumerable<CohortResponse>>.Failure(
-                    "No Public Cohorts Found", 404);
+                return Result<IEnumerable<CohortResponse>>.Success(
+                    Enumerable.Empty<CohortResponse>(),
+                    "No Cohorts Available",
+                    200);
             }
 
             return Result<IEnumerable<CohortResponse>>.Success(
@@ -29,5 +32,6 @@ namespace CodzSkillLabs.Application.Features.Cohorts.Queries.GetPublicCohorts
                 "Public Cohorts Fetched Successfully",
                 200);
         }
+
     }
 }

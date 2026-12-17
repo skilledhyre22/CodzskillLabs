@@ -61,6 +61,7 @@ import GetCohortTrainer from "./shared/components/cohort/GetCohortTrainer";
 import AssignTrainerToCohort from "./pages/cohort/AssignTrainerToCohort";
 import ChangeCohortTrainer from "./pages/cohort/ChangeCohortTrainer";
 import RemoveTrainerFromCohort from "./pages/cohort/RemoveTrainerFromCohort";
+import GetPublicCohorts from "./shared/components/cohort/GetPublicCohorts";
 
 export const App: React.FC = () => {
   return (
@@ -178,6 +179,11 @@ export const App: React.FC = () => {
 <Route
   path="/remove-cohort-trainer"
   element={<RemoveTrainerFromCohort />}
+/>
+
+<Route
+  path="/public-cohorts/:id"
+  element={<GetPublicCohorts />}
 />
       </Route>
 

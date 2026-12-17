@@ -80,6 +80,7 @@ namespace CodzSkillLabs.API.EndPoints
             return await sender.Send(new GetPublishedCohortsQuery());
         }
 
+        [AllowAnonymous]
         [HttpGet("get-cohort-trainer/{cohortId:guid}")]
         public async Task<Result<CohortTrainerResponse>> GetCohortTrainer(Guid cohortId)
         {
@@ -117,9 +118,9 @@ namespace CodzSkillLabs.API.EndPoints
 
         [AllowAnonymous]
         [HttpGet("get-public-cohorts/{id:guid}")]
-        public async Task<Result<IEnumerable<CohortResponse>>> GetPublicCohorts(Guid courseId)
+        public async Task<Result<IEnumerable<CohortResponse>>> GetPublicCohorts(Guid id)
         {
-            return await sender.Send(new GetPublicCohortsQuery(courseId));
+            return await sender.Send(new GetPublicCohortsQuery(id));
         }
     }
 }
