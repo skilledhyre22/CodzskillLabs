@@ -31,3 +31,9 @@ export enum CohortStatus
         Cohort=5
 
     }
+
+    
+export enum EnrollmentStatus {
+  Enrolled = 1,
+  Cancelled = 2
+}

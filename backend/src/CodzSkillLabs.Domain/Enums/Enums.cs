@@ -39,8 +39,10 @@ namespace CodzSkillLabs.Domain.Enums
        Cohort=5
 
     }
-
-
-
+    public enum EnrollmentStatus
+    {
+        Enrolled = 1,
+        Cancelled = 2
+    }
 }
 

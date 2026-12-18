@@ -59,6 +59,7 @@ namespace CodzSkillLabs.InfraStructure
             services.AddScoped<ICohortProjectRepository, CohortProjectRepository>();
             services.AddScoped<IPdfService, PdfService>();
             services.AddScoped<ISyallabusRepository, SyallabusRepository>();
+            services.AddScoped<ICohortEnrollmentRepository, CohortEnrollmentRepository>();
             return services;
         }
     }

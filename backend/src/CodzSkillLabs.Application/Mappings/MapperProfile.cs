@@ -8,6 +8,7 @@ using CodzSkillLabs.Application.DTOs.Auth;
 using CodzSkillLabs.Application.DTOs.Candidate;
 using CodzSkillLabs.Application.DTOs.Cohort;
 using CodzSkillLabs.Application.DTOs.CohortCurriculum;
+using CodzSkillLabs.Application.DTOs.CohortEnrollment;
 using CodzSkillLabs.Application.DTOs.CohortFaq;
 using CodzSkillLabs.Application.DTOs.CohortProject;
 using CodzSkillLabs.Application.DTOs.CohortSchedule;
@@ -182,6 +183,19 @@ namespace CodzSkillLabs.Application.Mappings
                   ? new List<SyllabusModuleRequest>()
                   : JsonSerializer.Deserialize<List<SyllabusModuleRequest>>(src.Modules)
                       ?? new List<SyllabusModuleRequest>()));
+        }
+    }
+
+    public class CohortEnrollmentProfile:Profile
+    {
+        public CohortEnrollmentProfile()
+        {
+            CreateMap<CohortEnrollmentRequest, CohortEnrollment>().ReverseMap();
+            CreateMap<CohortEnrollmentResponse, CohortEnrollment>().ReverseMap();
+            CreateMap<CohortEnrollmentCancelRequest, CohortEnrollment>().ReverseMap();
+            CreateMap<MyCohortEnrollmentResponse, CohortEnrollment>().ReverseMap();
+            CreateMap<AllCohortEnrollmentResponse, CohortEnrollment>().ReverseMap();
+            CreateMap<AdminCohortEnrollmentDetailsResponse, CohortEnrollment>().ReverseMap();
         }
     }
 

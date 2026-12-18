@@ -23,6 +23,7 @@ import { getAllCohortFaq } from "../../services/cohortFaqService";
 
 import { DownloadSyllabusFile } from "../../../pages/syallabus/DownloadSyallabus";
 import dummy from "../../../assets/dummy.png";
+import { createEnrollment } from "../../services/cohortEnrollmentService";
 
 type TabType =
   | "Overview"
@@ -349,7 +350,12 @@ const GetPublicCohorts = () => {
                   {selectedCohort.overview ||
                     "Explore the complete cohort details, curriculum and learning experience."}
                 </p>
-
+                <button
+                  onClick={() => createEnrollment({cohortId:selectedCohort.id})}
+                  className="mt-8 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-indigo-700"
+                >
+                  Enroll Now
+                </button>
                 <button
                   onClick={() => DownloadSyllabusFile(selectedCohort.id)}
                   className="mt-8 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-indigo-700"

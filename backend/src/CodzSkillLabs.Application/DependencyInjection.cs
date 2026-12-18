@@ -28,6 +28,7 @@ namespace CodzSkillLabs.Application
             services.AddScoped<ICohortFaqService,CohortFaqService>();
             services.AddScoped<ICohortProjectService,CohortProjectService>();
             services.AddScoped<ICohortScheduleService,CohortScheduleService>();
+            services.AddScoped<ICohortEnrollmentService,CohortEnrollmentService>();
             return services;
         }
     }

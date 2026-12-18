@@ -35,6 +35,7 @@ namespace CodzSkillLabs.InfraStructure.Data
         public DbSet<CohortFAQ> CohortFAQs { get; set; }
 
         public DbSet<Syllabus> Syllabuses { get; set; }
+        public DbSet<CohortEnrollment> CohortEnrollments { get; set; }
 
     }
 }

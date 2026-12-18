@@ -90,6 +90,11 @@ namespace CodzSkillLabs.InfraStructure.Repositories
             await context.AddRangeAsync(entities);
         }
 
+        public async Task<int> CountAsync(Expression<Func<T, bool>> expression)
+        {
+            return await context.Set<T>().CountAsync(expression);
+        }
+
         #endregion
     }
 }

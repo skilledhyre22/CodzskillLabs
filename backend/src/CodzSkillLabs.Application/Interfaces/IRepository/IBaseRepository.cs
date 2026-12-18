@@ -15,6 +15,7 @@ namespace CodzSkillLabs.Application.Interfaces.IRepository
         Task AddRangeAsync(IEnumerable<T> entities);
         Task DeleteAsync(T model);
 
+        Task<int> CountAsync(Expression<Func<T, bool>> expression);
         Task DeleteByIdAsync(Guid id);
 
         Task<T> GetByIdAsync(Guid id);

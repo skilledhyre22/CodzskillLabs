@@ -1,4 +1,4 @@
-import type { AppModule, CohortStatus, CourseCategory, CourseStatus } from "../enums/Enums"
+import type { AppModule, CohortStatus, CourseCategory, CourseStatus, EnrollmentStatus } from "../enums/Enums"
 
 export interface SignUpRequest
 {
@@ -538,4 +538,90 @@ export interface SyllabusRequest {
 export interface SyllabusResponse extends SyllabusRequest {
   id: string;
   cohortId: string;
+}
+
+export interface CohortEnrollmentRequest {
+  cohortId: string;
+}
+
+export interface CohortEnrollmentCancelRequest {
+  enrollmentId: string;
+  cancellationReason?: string;
+}
+
+export interface CohortEnrollmentResponse {
+  id: string;
+  candidateId: string;
+  cohortId: string;
+  enrollmentDate: string;
+  status: EnrollmentStatus;
+  cancelledAt?: string | null;
+  cancellationReason?: string | null;
+}
+
+export interface MyCohortEnrollmentResponse {
+  id: string;
+  cohortId: string;
+  cohortName: string;
+  courseName: string;
+  startDate: string;
+  endDate: string;
+  enrollmentDate: string;
+  status: EnrollmentStatus;
+  cancelledAt?: string | null;
+  cancellationReason?: string | null;
+  filePath?: string | null;
+}
+
+export interface AllCohortEnrollmentResponse {
+  id: string;
+  candidateId: string;
+  candidateName: string;
+  candidateEmail: string;
+
+  courseName: string;
+
+  cohortId: string;
+  cohortName: string;
+
+  enrollmentDate: string;
+  status: EnrollmentStatus;
+}
+
+export interface AdminCohortEnrollmentDetailsResponse {
+  // Enrollment Information
+  id: string;
+  enrollmentDate: string;
+  status: EnrollmentStatus;
+  cancelledAt?: string | null;
+  cancellationReason?: string | null;
+
+  // Candidate Information
+  candidateId: string;
+  candidateName: string;
+  candidateEmail: string;
+  candidateProfileImage?: string | null;
+
+  // Course Information
+  courseId: string;
+  courseName: string;
+
+  // Cohort Information
+  cohortId: string;
+  cohortName: string;
+  overview?: string | null;
+  startDate: string;
+  endDate: string;
+  durationWeeks: number;
+  classesPerWeek: number;
+  capacity: number;
+
+  // Trainer Information
+  trainerId?: string | null;
+  trainerName?: string | null;
+  trainerEmail?: string | null;
+  trainerProfileImage?: string | null;
+
+  // Cohort File
+  filePath?: string | null;
 }
